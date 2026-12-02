@@ -80,6 +80,11 @@ The project includes
 the editor-generated code and an initial C# project; TypeDitor resolves module references when
 the `.typeo` file is opened.
 
+Chapter 2's project is maintained in [`docs/tutorial-projects/DrawableShips`](docs/tutorial-projects/DrawableShips).
+Package its contents in the same way as chapter 1 into
+`src/TypeO.Web/wwwroot/tutorial-assets/drawable-ships/DrawableShips.zip`, excluding build outputs
+and machine-specific module caches.
+
 ## Module documentation
 
 The documentation browser is driven by two things:

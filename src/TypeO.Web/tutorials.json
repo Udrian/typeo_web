@@ -158,6 +158,147 @@
         "path": "~/tutorial-assets/first-steps/FirstSteps.zip",
         "instructions": "Download and extract the complete project. Install TypeDitor, the .NET 10 SDK, Git and Python 3; open FirstSteps.typeo in TypeDitor, allow it to resolve the modules, then choose Build > Run Project. See README.txt in the archive for details."
       }
+    },
+    {
+      "slug": "drawable-ships",
+      "title": "Chapter 2: Build a ship with components",
+      "description": "Compose a ship from drawables and give its instances configurable behavior.",
+      "sections": [
+        {
+          "slug": "create-ship",
+          "title": "Create a ship component",
+          "description": "Create a project and an entity whose appearance is built from children.",
+          "steps": [
+            {
+              "title": "Create DrawableShips",
+              "instruction": "In TypeDitor's Projects window choose Create new project..., enter DrawableShips as the Name, and choose a writable Project Folder. Leave Advanced settings unchecked. Select TypeOCore, TypeOBasic2d, TypeODesktop and TypeOTK as dependencies, click Create, and wait for the build. The project includes StartScene. Alternatively, continue in the FirstSteps project from chapter 1; if you do, use FirstSteps.Entities instead of DrawableShips.Entities throughout and adapt the file paths. The chapter 2 download is a separate DrawableShips project."
+            },
+            {
+              "title": "Create an updatable entity",
+              "instruction": "Choose Project > Create Component. Set Type to Entity, Name to Ship, Namespace to DrawableShips.Entities and Base type to Entity2d. Check Update this entity but leave Draw this entity unchecked, then click Create. We will use child drawables for the appearance instead of writing a Draw method.",
+              "image": {
+                "path": "~/tutorial-assets/drawable-ships/ship-component.png",
+                "alt": "Create Component dialog configured for Ship, an updatable Entity2d without a Draw method.",
+                "caption": "Settings for the Ship component."
+              }
+            },
+            {
+              "title": "Open Ship",
+              "instruction": "In Component Browser, expand Entities and double-click Ship. Select the Ship root in Component Explorer and set its Transform > Scale to X = 1, Y = 1 in Properties. Leave its Position at (0, 0): the scene will position each instance."
+            }
+          ]
+        },
+        {
+          "slug": "add-drawables",
+          "title": "Build the ship from drawables",
+          "description": "Compose a ship using rectangles, a circle and a triangle.",
+          "steps": [
+            {
+              "title": "Add the body",
+              "instruction": "Right-click the Ship root in Component Explorer and choose Add Child Node. Search for DrawableRectangle, select it and confirm. Select the new child and set Name to Body; set Transform > Position to (0, 0), Size to (100, 40), and Scale to (1, 1). Under Rendering, set Filled to true, DrawOrder to 1, and Color to A 255, R 0, G 190, B 210. Colors below also use A, R, G, B in that order."
+            },
+            {
+              "title": "Add wings and an engine",
+              "instruction": "Add three more DrawableRectangle children to the Ship root. For each, set Scale to (1, 1), Filled to true and DrawOrder to 0. Set UpperWing to Position (10, -14), Size (50, 14), Color (255, 0, 100, 160); LowerWing to Position (10, 40), Size (50, 14), the same color; and Engine to Position (-14, 10), Size (14, 20), Color (255, 255, 150, 40). The lower draw order places them behind the body."
+            },
+            {
+              "title": "Add a pointed nose",
+              "instruction": "Add a DrawableTriangle child named Nose. Set Position to (100, 20), Size to (40, 40), Origin to (0.5, 0.5), Scale to (1, 1), and Rotation to 90 degrees. Set Filled to true, DrawOrder to 1, and Color to (255, 0, 190, 210), the same as the body. Rotating around the center points the triangle to the right."
+            },
+            {
+              "title": "Add a round cockpit",
+              "instruction": "Add a DrawableCircle child named Cockpit. Set Position to (48, 8), Size to (24, 24), Scale to (1, 1), Filled to true, DrawOrder to 2, and Color to (255, 220, 250, 255). The cockpit is drawn above the hull. The viewer should now show a ship with wings, a nose, a cockpit and an orange engine. Pan or zoom if needed.",
+              "image": {
+                "path": "~/tutorial-assets/drawable-ships/ship-viewer.png",
+                "alt": "Ship in the TypeDitor viewer with six drawable children listed in Component Explorer.",
+                "caption": "The finished ship and its drawable children. The Speed property is added in the next section."
+              }
+            },
+            {
+              "title": "Understand the hierarchy",
+              "instruction": "The drawable positions are local to Ship: changing the parent position moves all of the shapes together. Each drawable supplies its own drawing behavior; Ship does not need a Draw method. Save the project. Changing the child properties changes the reusable Ship definition, so every instance uses the same default appearance."
+            }
+          ]
+        },
+        {
+          "slug": "add-speed",
+          "title": "Add a configurable speed",
+          "description": "Expose a property to the editor and use it in the ship's update code.",
+          "steps": [
+            {
+              "title": "Create the property",
+              "instruction": "Right-click the Ship root in Component Explorer and choose Add Property. Set Name to Speed, value type to Double, Default value to 80, Group to Behavior and Access to Public. Optionally enter the description Horizontal speed in units per second. Confirm and save. Speed appears in Properties and is generated into Ship.typed.cs; do not edit the generated file.",
+              "image": {
+                "path": "~/tutorial-assets/drawable-ships/speed-property.png",
+                "alt": "Add Property dialog configured with Speed as a public Double, default value 80 and group Behavior.",
+                "caption": "Creating the Speed property."
+              }
+            },
+            {
+              "title": "Open the editable code",
+              "instruction": "Right-click Ship in Component Browser and choose Open Code in... > External Editor. Open DrawableShips/Entities/Ship.cs manually if your external editor is not configured. Add the following using directive if it is not already present.",
+              "code": "using TypeOEngine.Typedeaf.Core.Common;"
+            },
+            {
+              "title": "Move using the property",
+              "instruction": "Replace the generated Update method in Ship.cs with this code and save. Speed is in units per second and dt is elapsed seconds. The ship moves right, then wraps back to x = 0 after x = 800; its Y position is preserved. The watcher rebuilds the code, so allow it to finish before continuing.",
+              "code": "public virtual void Update(double dt)\n{\n    Position += new Vec2(Speed * dt, 0);\n    if (Position.X > 800)\n        Position = new Vec2(0, Position.Y);\n}"
+            }
+          ]
+        },
+        {
+          "slug": "place-instances",
+          "title": "Place and configure instances",
+          "description": "Use the same component twice with different property values.",
+          "steps": [
+            {
+              "title": "Open the start scene",
+              "instruction": "Open StartScene from the Scenes group in Component Browser. If it contains chapter 1's MovingBox, right-click that child in Component Explorer and remove it so the two ships are easier to compare."
+            },
+            {
+              "title": "Add the first ship",
+              "instruction": "Right-click the StartScene root and choose Add Child Node. Select DrawableShips.Entities.Ship. Select the added Ship in Component Explorer and set its Position to (100, 180). Leave Speed at the component default of 80."
+            },
+            {
+              "title": "Add a faster ship",
+              "instruction": "Add another Ship child to StartScene. Select this second instance, set Position to (100, 340), and set Behavior > Speed to 160. This overrides Speed for this instance only; the definition and first ship still use 80. The drawable children remain part of each Ship. Save the project and wait for the build.",
+              "image": {
+                "path": "~/tutorial-assets/drawable-ships/start-scene.png",
+                "alt": "StartScene in TypeDitor with two Ship nodes and two ships in the viewer.",
+                "caption": "Two Ship instances in StartScene."
+              }
+            }
+          ]
+        },
+        {
+          "slug": "run-and-explore",
+          "title": "Run and experiment",
+          "description": "Compare the instances and inspect the completed project.",
+          "steps": [
+            {
+              "title": "Run the scene",
+              "instruction": "Choose Build > Run Project. The game window should show two ships moving to the right; the lower ship moves twice as fast and both wrap around. Close the game window when finished. If a ship is missing, check its position, scale and drawable properties, confirm StartScene is the start scene, and check the build output.",
+              "image": {
+                "path": "~/tutorial-assets/drawable-ships/running-game.png",
+                "alt": "The running game window showing two ships against a black background.",
+                "caption": "The two ships in the running game."
+              }
+            },
+            {
+              "title": "Try a change",
+              "instruction": "Change the second instance's Speed or move its Position and run again. Then open the Ship definition and change the body Color: that changes the shared appearance, while the scene's individual Speed override remains separate. These are building blocks for a game, not a complete game yet."
+            },
+            {
+              "title": "Inspect the completed project",
+              "instruction": "Download and extract the project below. Open DrawableShips.typeo in TypeDitor, allow the modules to resolve and build, and run it. Inspect Ship in Component Explorer and DrawableShips/Entities/Ship.cs in your code editor. TypeO/components stores definitions and overrides; TypeO/code contains generated files."
+            }
+          ]
+        }
+      ],
+      "project": {
+        "path": "~/tutorial-assets/drawable-ships/DrawableShips.zip",
+        "instructions": "Download and extract the complete project. Install TypeDitor, the .NET 10 SDK, Git and Python 3; open DrawableShips.typeo, allow its modules to resolve, and choose Build > Run Project. See README.txt in the archive."
+      }
     }
   ]
 }
