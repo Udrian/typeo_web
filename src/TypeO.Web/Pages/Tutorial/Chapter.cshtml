@@ -1,0 +1,83 @@
+@page "/tutorial/{chapterSlug}/{sectionSlug?}"
+@model TypeO.Web.Pages.Tutorial.ChapterModel
+@{
+    ViewData["Title"] = Model.Section == null ? Model.Chapter.Title : $"{Model.Section.Title} - {Model.Chapter.Title}";
+}
+
+<div class="breadcrumbs">
+    <a asp-page="/Tutorial/Index">Tutorial</a> /
+    @if (Model.Section == null)
+    {
+        @Model.Chapter.Title
+    }
+    else
+    {
+        <a asp-page="/Tutorial/Chapter" asp-route-chapterSlug="@Model.Chapter.Slug">@Model.Chapter.Title</a>
+        <text> / @Model.Section.Title</text>
+    }
+</div>
+
+@if (Model.Section == null)
+{
+    <h1>@Model.Chapter.Title</h1>
+    <p>@Model.Chapter.Description</p>
+    <h2>Sections</h2>
+    <ol>
+        @foreach (var item in Model.Chapter.Sections)
+        {
+            <li>
+                <a asp-page="/Tutorial/Chapter" asp-route-chapterSlug="@Model.Chapter.Slug" asp-route-sectionSlug="@item.Slug">@item.Title</a>
+                &mdash; @item.Description
+            </li>
+        }
+    </ol>
+}
+else
+{
+    <p class="muted">Section @(Model.SectionIndex + 1) of @Model.Chapter.Sections.Count</p>
+    <h1>@Model.Section.Title</h1>
+    <p>@Model.Section.Description</p>
+    <ol class="steps">
+        @foreach (var step in Model.Section.Steps)
+        {
+            <li>
+                <strong>@step.Title</strong>
+                <p>@step.Instruction</p>
+                @if (step.Code != null)
+                {
+                    <pre><code>@step.Code</code></pre>
+                }
+                @if (step.Image != null)
+                {
+                    <figure class="tutorial-image">
+                        <img src="@Url.Content(step.Image.Path)" alt="@step.Image.Alt" />
+                        @if (step.Image.Caption != null)
+                        {
+                            <figcaption class="muted">@step.Image.Caption</figcaption>
+                        }
+                    </figure>
+                }
+            </li>
+        }
+    </ol>
+
+    <nav class="tutorial-navigation" aria-label="Tutorial sections">
+        @if (Model.SectionIndex > 0)
+        {
+            var previous = Model.Chapter.Sections[Model.SectionIndex - 1];
+            <a asp-page="/Tutorial/Chapter" asp-route-chapterSlug="@Model.Chapter.Slug" asp-route-sectionSlug="@previous.Slug">&larr; @previous.Title</a>
+        }
+        @if (Model.SectionIndex + 1 < Model.Chapter.Sections.Count)
+        {
+            var next = Model.Chapter.Sections[Model.SectionIndex + 1];
+            <a asp-page="/Tutorial/Chapter" asp-route-chapterSlug="@Model.Chapter.Slug" asp-route-sectionSlug="@next.Slug">@next.Title &rarr;</a>
+        }
+    </nav>
+}
+
+@if (Model.Section == null || Model.SectionIndex == Model.Chapter.Sections.Count - 1)
+{
+    <h2>Completed project</h2>
+    <p>@Model.Chapter.Project.Instructions</p>
+    <a class="button primary" href="@Url.Content(Model.Chapter.Project.Path)" download>Download the project</a>
+}

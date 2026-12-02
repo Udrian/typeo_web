@@ -2,7 +2,7 @@
 
 The TypeO homepage, hosted on [typeo.typedeaf.com](https://typeo.typedeaf.com). An ASP.NET Core
 (Razor Pages) site with a landing page, about, download, getting started, a module guide and a
-generated API documentation browser for every TypeO module version.
+generated API documentation browser for every TypeO module version, and a tutorial area.
 
 ## Projects
 
@@ -17,6 +17,68 @@ generated API documentation browser for every TypeO module version.
 ```sh
 dotnet run --project src/TypeO.Web
 ```
+
+## Tutorials
+
+The tutorial browser reads `src/TypeO.Web/tutorials.json`. Add chapters and their sections in the order they should appear;
+each chapter and section needs a unique URL-safe slug within its parent. For example, the
+following shows the structure of one chapter (replace all example content before publishing):
+
+```json
+{
+  "chapters": [
+    {
+      "slug": "chapter-slug",
+      "title": "Chapter title",
+      "description": "What this chapter teaches.",
+      "sections": [
+        {
+          "slug": "section-slug",
+          "title": "Section title",
+          "description": "What this section covers.",
+          "steps": [
+            {
+              "title": "Step title",
+              "instruction": "Instructions for this step.",
+              "code": "Example code",
+              "image": {
+                "path": "~/tutorial-assets/chapter-slug/example.png",
+                "alt": "Description of the image",
+                "caption": "Optional caption"
+              }
+            }
+          ]
+        }
+      ],
+      "project": {
+        "path": "~/tutorial-assets/chapter-slug/project.zip",
+        "instructions": "How to extract, open and run the completed project locally."
+      }
+    }
+  ]
+}
+```
+
+`code`, `image`, and the image `caption` are optional; text and code are rendered as text, not
+HTML. Store images and the complete project archive under `src/TypeO.Web/wwwroot/tutorial-assets`,
+and reference them with `~/` paths. Include source files and any assets needed to run the project
+in the archive, and describe its prerequisites and local run steps in `instructions`. Rebuild or
+republish the site after changing the registry or assets.
+
+The first chapter's downloadable project is maintained in
+[`docs/tutorial-projects/FirstSteps`](docs/tutorial-projects/FirstSteps). After changing it,
+recreate `src/TypeO.Web/wwwroot/tutorial-assets/first-steps/FirstSteps.zip` from the contents of
+that folder, excluding build outputs and machine-specific module caches. Use portable `/`
+separators for ZIP entry names so the archive can be extracted on Windows and Linux. For example,
+from the repository root, with a clean source folder:
+
+```sh
+python -c "from pathlib import Path; from zipfile import ZipFile, ZIP_DEFLATED; root=Path('docs/tutorial-projects/FirstSteps'); z=ZipFile('src/TypeO.Web/wwwroot/tutorial-assets/first-steps/FirstSteps.zip','w',ZIP_DEFLATED); [z.write(p,p.relative_to(root).as_posix()) for p in sorted(root.rglob('*')) if p.is_file()]; z.close()"
+```
+
+The project includes
+the editor-generated code and an initial C# project; TypeDitor resolves module references when
+the `.typeo` file is opened.
 
 ## Module documentation
 

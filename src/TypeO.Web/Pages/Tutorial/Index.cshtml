@@ -1,0 +1,29 @@
+@page "/tutorial"
+@model TypeO.Web.Pages.Tutorial.IndexModel
+@{
+    ViewData["Title"] = "Tutorial";
+}
+
+<h1>Tutorial</h1>
+<p>
+    Learn to set up and develop with TypeO and TypeDitor through chapters of step-by-step
+    instructions, examples and images. Each chapter includes a complete project to download and run locally.
+</p>
+
+@if (Model.Tutorials.Chapters.Count == 0)
+{
+    <p class="muted">There are no tutorial chapters yet. Check back later.</p>
+}
+else
+{
+    <div class="card-grid">
+        @foreach (var chapter in Model.Tutorials.Chapters)
+        {
+            <a class="card" asp-page="/Tutorial/Chapter" asp-route-chapterSlug="@chapter.Slug">
+                <h2>@chapter.Title</h2>
+                <p>@chapter.Description</p>
+                <span class="card-link">View chapter &rarr;</span>
+            </a>
+        }
+    </div>
+}

@@ -224,6 +224,12 @@ a.card:hover { text-decoration: none; border-color: var(--accent-soft); }
     justify-content: center;
 }
 
+/* Tutorial */
+.tutorial-image { margin: 1rem 0; }
+.tutorial-image img { display: block; max-width: 100%; height: auto; border-radius: var(--radius); }
+.tutorial-image figcaption { margin-top: .4rem; font-size: .9rem; }
+.tutorial-navigation { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
 /* Download */
 .download-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
 

@@ -6,6 +6,7 @@ builder.Services.AddRazorPages();
 builder.Services.Configure<SiteOptions>(builder.Configuration.GetSection("Site"));
 builder.Services.Configure<DownloadOptions>(builder.Configuration.GetSection("Downloads"));
 builder.Services.AddSingleton<DocumentationService>();
+builder.Services.AddSingleton<TutorialService>();
 
 var app = builder.Build();
 

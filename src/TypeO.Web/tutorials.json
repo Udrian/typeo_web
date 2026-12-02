@@ -1,0 +1,163 @@
+{
+  "chapters": [
+    {
+      "slug": "first-steps",
+      "title": "Chapter 1: Your first entity",
+      "description": "Create a project, draw and animate an entity, and run it in a scene.",
+      "sections": [
+        {
+          "slug": "create-project",
+          "title": "Create a project",
+          "description": "Set up a desktop project with the modules needed for 2D drawing.",
+          "steps": [
+            {
+              "title": "Install the prerequisites",
+              "instruction": "Install TypeDitor, the .NET 10 SDK, Git and Python 3. See Getting Started in the site navigation for installation directions. You will also need an external C# editor, such as VS Code, and internet access to download the modules."
+            },
+            {
+              "title": "Create FirstSteps",
+              "instruction": "Open TypeDitor and choose Create new project... in the Projects window. Enter FirstSteps as the Name and choose a writable Project Folder using the ... button. Leave Advanced settings unchecked.",
+              "image": {
+                "path": "~/tutorial-assets/first-steps/project-setup.png",
+                "alt": "New project dialog with FirstSteps as the name and the four required dependencies selected.",
+                "caption": "Project name and dependencies in the new project dialog."
+              }
+            },
+            {
+              "title": "Select the engine modules",
+              "instruction": "In Dependencies, make sure TypeOCore, TypeOBasic2d, TypeODesktop and TypeOTK are checked. TypeOCore provides the core engine, Basic2d provides the rectangle drawing extension, Desktop provides a window, and TK provides rendering. TypeDitor may select required dependencies for you. Click Create and wait for the modules and project to build. The new project includes a game component and a StartScene."
+            },
+            {
+              "title": "Explore the project structure",
+              "instruction": "TypeDitor represents your game and StartScene as components: their definitions store settings and child components under TypeO/components. It generates corresponding partial-class files under TypeO/code, such as StartScene.typed.cs, to turn those definitions into working code. These files are regenerated, so do not edit them. Your own behavior belongs in the editable C# files, such as FirstSteps/Scenes/StartScene.cs. In the next section you will create an entity component and edit its own C# file."
+            }
+          ]
+        },
+        {
+          "slug": "create-entity",
+          "title": "Create an entity component",
+          "description": "Create an Entity2d with both update and draw capabilities.",
+          "steps": [
+            {
+              "title": "Open component creation",
+              "instruction": "In the project window, choose Project > Create Component. Alternatively, right-click in the Component Browser and choose Create Component."
+            },
+            {
+              "title": "Configure the entity",
+              "instruction": "Set Type to Entity, Name to MovingBox and Namespace to FirstSteps.Entities. Set Base type to Entity2d; use Choose... if needed. Check both Update this entity and Draw this entity, then click Create. These options generate Update(double dt) and Draw(ICanvas canvas) in your editable C# file.",
+              "image": {
+                "path": "~/tutorial-assets/first-steps/component-setup.png",
+                "alt": "Create Component dialog showing Entity, MovingBox, FirstSteps.Entities, base Entity2d, and enabled update and draw options.",
+                "caption": "Settings for the MovingBox component."
+              }
+            },
+            {
+              "title": "Open the component and its code",
+              "instruction": "In Component Browser, expand Entities, then double-click MovingBox to open it in the TypeDitor viewer. Right-click MovingBox in Component Browser and choose Open Code in... > External Editor. If the editor does not open, configure ExternalEditor under Tools > Options (the default command is code {path}), or open FirstSteps/Entities/MovingBox.cs in your C# editor manually.",
+              "image": {
+                "path": "~/tutorial-assets/first-steps/open-code.png",
+                "alt": "MovingBox context menu with Open Code in and External Editor highlighted.",
+                "caption": "Open MovingBox code in an external editor."
+              }
+            }
+          ]
+        },
+        {
+          "slug": "draw",
+          "title": "Draw a rectangle",
+          "description": "Use the canvas and see the result reload in the viewer.",
+          "steps": [
+            {
+              "title": "Add the drawing namespaces",
+              "instruction": "In MovingBox.cs, add these using directives at the top if they are not already present. The first provides the DrawRectangle extension; the second provides Vec2 and Color.",
+              "code": "using TypeOEngine.Typedeaf.Basic2d.Engine.Graphics;\nusing TypeOEngine.Typedeaf.Core.Common;"
+            },
+            {
+              "title": "Set up the box",
+              "instruction": "Replace the body of the generated InternalInitialize method with this code. Position places the entity at (100, 100); SizeMode.None lets it use the explicit 80 by 80 size rather than deriving a size from its children.",
+              "code": "protected virtual void InternalInitialize()\n{\n    Position = new Vec2(100, 100);\n    SizeMode = SizeMode.None;\n    Size = new Vec2(80, 80);\n}"
+            },
+            {
+              "title": "Implement Draw",
+              "instruction": "Replace the body of the generated Draw method with the following. The rectangle starts at the entity's local origin, uses its size, and is filled cyan. Passing this as the anchor applies the Entity2d transform, so the rectangle follows its position. Keep the existing method signature if it was generated.",
+              "code": "public virtual void Draw(ICanvas canvas)\n{\n    canvas.DrawRectangle(Vec2.Zero, Size, true, Color.Cyan, this);\n}"
+            },
+            {
+              "title": "Save and watch the viewer",
+              "instruction": "Save MovingBox.cs and return to the open MovingBox viewer in TypeDitor. The project watcher automatically builds the changed source and reloads the viewer; wait for the build to finish and look for the cyan square. If it is not visible, check the build status and errors, confirm the required modules are installed, and pan or zoom the viewer to the (100, 100) area. Do not edit the generated .typed.cs file.",
+              "image": {
+                "path": "~/tutorial-assets/first-steps/live-reload.png",
+                "alt": "MovingBox open in the TypeDitor viewer with a cyan square.",
+                "caption": "MovingBox displayed in the viewer after saving the code."
+              }
+            }
+          ]
+        },
+        {
+          "slug": "update",
+          "title": "Animate the entity",
+          "description": "Update the box's horizontal coordinate over time.",
+          "steps": [
+            {
+              "title": "Implement Update",
+              "instruction": "Replace the body of the generated Update method with this code and save. dt is elapsed time in seconds, so the box moves at about 100 units per second. After passing x = 500 it returns to x = 100.",
+              "code": "public virtual void Update(double dt)\n{\n    Position += new Vec2(100 * dt, 0);\n    if (Position.X > 500)\n        Position = new Vec2(100, Position.Y);\n}"
+            },
+            {
+              "title": "Check the live result",
+              "instruction": "After the automatic rebuild succeeds, the open component viewer should show the square moving to the right and repeating. If the viewer simulation is paused, resume it using the simulation controls. A rebuild recreates the preview, so the box starts again at x = 100."
+            }
+          ]
+        },
+        {
+          "slug": "add-to-scene",
+          "title": "Add the entity to the start scene",
+          "description": "Place an instance of MovingBox in the scene the game starts with.",
+          "steps": [
+            {
+              "title": "Open StartScene",
+              "instruction": "In Component Browser, expand Scenes and double-click StartScene. The new project's StartScene is already selected as its start scene."
+            },
+            {
+              "title": "Add a child node",
+              "instruction": "In Component Explorer, right-click the StartScene root and choose Add Child Node. In the component selector, choose FirstSteps.Entities.MovingBox and confirm. MovingBox should now appear under StartScene in Component Explorer and be drawn in the scene viewer.",
+              "image": {
+                "path": "~/tutorial-assets/first-steps/start-scene.png",
+                "alt": "StartScene open in TypeDitor with MovingBox in Component Explorer and a cyan square in the viewer.",
+                "caption": "MovingBox added to StartScene."
+              }
+            },
+            {
+              "title": "Save the scene",
+              "instruction": "Choose File > Save Project and wait for the build. If you changed the start scene, right-click StartScene in Component Browser and choose Set Start Scene."
+            }
+          ]
+        },
+        {
+          "slug": "run",
+          "title": "Run the game",
+          "description": "Launch the project and inspect the completed example.",
+          "steps": [
+            {
+              "title": "Launch the project",
+              "instruction": "Choose Build > Run Project. In the game window, look for the cyan square moving right on a dark background, then returning to its starting point. Close the game window when finished. If it does not appear, check that StartScene contains MovingBox, is set as the start scene, and that the build succeeded.",
+              "image": {
+                "path": "~/tutorial-assets/first-steps/running-game.png",
+                "alt": "The running FirstSteps game window showing a cyan square on a black background.",
+                "caption": "The running game with MovingBox visible."
+              }
+            },
+            {
+              "title": "Inspect the completed project",
+              "instruction": "Download the project below and extract it to a writable folder. In the TypeDitor Projects window choose Open project file... and select FirstSteps.typeo. Allow the pinned modules to resolve and build, then open MovingBox or run the project. Its editable code is FirstSteps/Entities/MovingBox.cs; the scene and component definitions are under TypeO/components. The archive's README.txt contains the same setup directions."
+            }
+          ]
+        }
+      ],
+      "project": {
+        "path": "~/tutorial-assets/first-steps/FirstSteps.zip",
+        "instructions": "Download and extract the complete project. Install TypeDitor, the .NET 10 SDK, Git and Python 3; open FirstSteps.typeo in TypeDitor, allow it to resolve the modules, then choose Build > Run Project. See README.txt in the archive for details."
+      }
+    }
+  ]
+}
