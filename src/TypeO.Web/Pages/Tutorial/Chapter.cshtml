@@ -47,6 +47,10 @@ else
                 {
                     <pre><code>@step.Code</code></pre>
                 }
+                @if (step.Download != null)
+                {
+                    <p><a class="button" href="@Url.Content(step.Download.Path)" download>@step.Download.Label</a></p>
+                }
                 @if (step.Image != null)
                 {
                     <figure class="tutorial-image">

@@ -47,6 +47,13 @@ public class TutorialStep
     public required string Instruction { get; init; }
     public string? Code { get; init; }
     public TutorialImage? Image { get; init; }
+    public TutorialDownload? Download { get; init; }
+}
+
+public class TutorialDownload
+{
+    public required string Path { get; init; }
+    public required string Label { get; init; }
 }
 
 public class TutorialImage

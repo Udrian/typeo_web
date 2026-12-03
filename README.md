@@ -85,6 +85,11 @@ Package its contents in the same way as chapter 1 into
 `src/TypeO.Web/wwwroot/tutorial-assets/drawable-ships/DrawableShips.zip`, excluding build outputs
 and machine-specific module caches.
 
+Chapter 3's project is maintained in [`docs/tutorial-projects/StarCollector`](docs/tutorial-projects/StarCollector).
+Package its contents in the same way into
+`src/TypeO.Web/wwwroot/tutorial-assets/star-collector/StarCollector.zip`, including the content
+assets and their license but excluding build outputs and machine-specific module caches.
+
 ## Module documentation
 
 The documentation browser is driven by two things:

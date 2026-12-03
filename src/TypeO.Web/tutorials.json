@@ -299,6 +299,200 @@
         "path": "~/tutorial-assets/drawable-ships/DrawableShips.zip",
         "instructions": "Download and extract the complete project. Install TypeDitor, the .NET 10 SDK, Git and Python 3; open DrawableShips.typeo, allow its modules to resolve, and choose Build > Run Project. See README.txt in the archive."
       }
+    },
+    {
+      "slug": "star-collector",
+      "title": "Chapter 3: Star Collector",
+      "description": "Build a playable game with textures, fonts, keyboard and mouse input, scenes, and a UI draw stack.",
+      "sections": [
+        {
+          "slug": "setup",
+          "title": "Set up the game",
+          "description": "Create a standalone project and two scenes.",
+          "steps": [
+            {
+              "title": "What you will build",
+              "instruction": "Star Collector has a menu and a play screen. Aim with the mouse, use W to accelerate, S to brake and A/D to accelerate sideways. Your ship keeps its velocity when you turn. Hold the left mouse button to shoot enemies and touch five stars in 45 seconds. You have three lives. After winning or losing, press R to restart or Escape to return to the menu. The completed download is a separate project, not a modification of chapter 2."
+            },
+            {
+              "title": "Create the project",
+              "instruction": "In TypeDitor choose Create new project..., name it StarCollector, choose a writable folder and select TypeOCore, TypeOBasic2d, TypeODesktop and TypeOTK. Create the project and wait for the build. The default 1024 by 768 window and StartScene will be the menu."
+            },
+            {
+              "title": "Add the play scene",
+              "instruction": "Choose Project > Create Component, set Type to Scene, Name to PlayScene and Namespace to StarCollector.Scenes, and create it. Open StarCollectorGame in Component Browser, right-click its root in Component Explorer, choose Add Child Node, and select PlayScene. Leave StartScene as the start scene. Adding PlayScene to the game initializes its textures on the graphics thread at startup, before switching scenes. We will replace both scenes' editable C# files; do not edit their generated .typed.cs files.",
+              "image": {
+                "path": "~/tutorial-assets/star-collector/play-scene.png",
+                "alt": "Create Component dialog configured for PlayScene, a Scene in the StarCollector.Scenes namespace.",
+                "caption": "Settings for the PlayScene component."
+              }
+            }
+          ]
+        },
+        {
+          "slug": "content",
+          "title": "Add textures and a font",
+          "description": "Place assets in the project content folder and load them by relative path.",
+          "steps": [
+            {
+              "title": "Copy the assets",
+              "instruction": "Download the assets archive below and extract it. Copy ship.png, alien_speeder.png, star.png, Lato-Regular.ttf and Lato-OFL.txt into the content folder at the root of your new StarCollector project. Lato is redistributed under the SIL Open Font License; keep Lato-OFL.txt alongside it.",
+              "download": { "path": "~/tutorial-assets/star-collector/StarCollector-assets.zip", "label": "Download the assets" }
+            },
+            {
+              "title": "Understand the paths",
+              "instruction": "TypeDitor builds project content into the output's content folder. The generated game sets ContentLoader.BasePath to that folder, and the editor viewer uses the project's content folder. Therefore load names such as ship.png, not content/ship.png. The components load their textures, and the scenes load a font."
+            }
+          ]
+        },
+        {
+          "slug": "entities",
+          "title": "Create the game entities",
+          "description": "Build reusable Entity2d components with textured drawable children.",
+          "steps": [
+            {
+              "title": "Create three entity components",
+              "instruction": "Choose Project > Create Component. For each of Ship, Star and Enemy, choose Type Entity, base type Entity2d, namespace StarCollector.Entities, and leave the update and draw interfaces unchecked. Create each component. The scene will drive their behavior; the Entity2d components provide transforms and own their drawable children.",
+              "image": {
+                "path": "~/tutorial-assets/star-collector/entity-component.png",
+                "alt": "Create Component dialog configured for Ship, an Entity2d in StarCollector.Entities with Update and Draw unchecked.",
+                "caption": "Settings for the Ship component. Create Star and Enemy the same way."
+              }
+            },
+            {
+              "title": "Add the sprite in the editor",
+              "instruction": "Do this for Ship, Star and Enemy, one at a time. Open the component in Component Browser. In Component Explorer, select the root and choose Add Child Node, then select DrawableTexture and rename it Sprite. Set its Texture property to ship.png (Ship), star.png (Star) or alien_speeder.png (Enemy), its Size to 64 x 40 (Ship), 48 x 48 (Star) or 40 x 70 (Enemy), and its SizeMode to Stretch. Texture files are listed because they are in the project's content folder; the viewer shows the image immediately. Then select the root node and set the same Size, SizeMode to None and Origin to 0.5, 0.5 so the entity position is the center of its sprite. The textures are loaded by the generated .typed.cs file; you do not write any loading code.",
+              "image": {
+                "path": "~/tutorial-assets/star-collector/ship-sprite.png",
+                "alt": "TypeDitor showing the Ship component with its Sprite child selected, the Texture set to ship.png, Size 64 by 40 and SizeMode Stretch, and the ship drawn in the viewer.",
+                "caption": "The Ship with its Sprite child. Component Explorer lists the nodes, Properties shows the sprite's settings and the viewer shows the result."
+              }
+            },
+            {
+              "title": "Make the enemy sprite public",
+              "instruction": "Only the Enemy needs this: the scene hides and shows its sprite, so the code must reach it. Select the Enemy's Sprite node and run Toggle node public/private (via its context menu or the command palette). The node's lock icon becomes a globe, and the generated code exposes the child as the Sprite property. Ship and Star keep their sprites private.",
+              "image": {
+                "path": "~/tutorial-assets/star-collector/enemy-public.png",
+                "alt": "TypeDitor showing the Enemy component with its Sprite child marked public by a globe icon, using alien_speeder.png, Size 40 by 70 and SizeMode Stretch.",
+                "caption": "The Enemy's public Sprite node."
+              }
+            },
+            {
+              "title": "Implement Ship",
+              "instruction": "Right-click Ship in Component Browser and choose Open Code in... > External Editor. Replace the entire editable StarCollector/Entities/Ship.cs file with this code. The sprite already exists as a child set up in the editor, so the code only adds behavior: AimAt sets the facing and rotation independently of Velocity, while Move accelerates or brakes the velocity.",
+              "code": "using TypeOEngine.Typedeaf.Core.Common;\nusing TypeOEngine.Typedeaf.TypeOBasic2d.Entities;\n\nnamespace StarCollector.Entities\n{\n    partial class Ship : Entity2d\n    {\n        public Vec2 Velocity { get; private set; }\n        public Vec2 Facing { get; private set; } = new Vec2(0, -1);\n\n        protected virtual void InternalInitialize() { }\n\n        public void Reset(Vec2 position)\n        {\n            Position = position;\n            Velocity = Vec2.Zero;\n            Facing = new Vec2(0, -1);\n            Rotation = 0;\n        }\n\n        public void AimAt(Vec2 target)\n        {\n            var direction = target - Position;\n            if (direction.LengthSquared() \u003c= 0.001) return;\n            Facing = direction / Math.Sqrt(direction.LengthSquared());\n            Rotation = Math.Atan2(Facing.Y, Facing.X) * 180 / Math.PI + 90;\n        }\n\n        public void Move(bool thrust, bool brake, int strafe, double dt)\n        {\n            var sideways = new Vec2(-Facing.Y, Facing.X);\n            Velocity += (Facing * (thrust ? 240 : 0) + sideways * (strafe * 240)) * dt;\n            var speed = Math.Sqrt(Velocity.LengthSquared());\n            if (brake \u0026\u0026 speed \u003e 0)\n            {\n                var slowed = Math.Max(0, speed - 320 * dt);\n                Velocity *= slowed / speed;\n                speed = slowed;\n            }\n            if (speed \u003e 320) Velocity *= 320 / speed;\n            Position += Velocity * dt;\n        }\n    }\n}\n"
+            },
+            {
+              "title": "Implement Star",
+              "instruction": "Open the Star component's editable StarCollector/Entities/Star.cs and replace the entire file with this code. All the star needs from code is an empty InternalInitialize: its sprite child is defined in the editor, so moving the entity also moves its appearance.",
+              "code": "using TypeOEngine.Typedeaf.TypeOBasic2d.Entities;\n\nnamespace StarCollector.Entities\n{\n    partial class Star : Entity2d\n    {\n        protected virtual void InternalInitialize() { }\n    }\n}"
+            },
+            {
+              "title": "Implement Enemy",
+              "instruction": "Open the Enemy component's editable StarCollector/Entities/Enemy.cs and replace the entire file with this code. Active shows or hides the public Sprite child generated from the editor node, allowing the scene to reuse an initialized enemy.",
+              "code": "using TypeOEngine.Typedeaf.TypeOBasic2d.Entities;\n\nnamespace StarCollector.Entities\n{\n    partial class Enemy : Entity2d\n    {\n        public double FireDelay { get; set; }\n        public bool Active\n        {\n            get =\u003e !Sprite.Hidden;\n            set =\u003e Sprite.Hidden = !value;\n        }\n\n        protected virtual void InternalInitialize() { }\n    }\n}"
+            },
+            {
+              "title": "Understand initialization and reuse",
+              "instruction": "Save the files and let the project rebuild. TypeD generates each component's .typed.cs file, including the Sprite child and its texture loading; edit the .cs files instead. The play scene will create the ship, star and four reusable enemies during initialization on the graphics thread, where their textures can safely load. During play it activates and deactivates the enemies instead of loading textures on the update thread."
+            }
+          ]
+        },
+        {
+          "slug": "input",
+          "title": "Set up mouse input",
+          "description": "Register an alias for the left mouse button.",
+          "steps": [
+            {
+              "title": "Open the game code",
+              "instruction": "Right-click StarCollectorGame in Component Browser and choose Open Code in... > External Editor. Replace the contents of StarCollector/StarCollectorGame.cs with the following code and save. TypeO injects MouseInputService before InternalInitialize runs; the alias maps Select to OpenTK's left mouse button.",
+              "code": "using TypeOEngine.Typedeaf.Core;\nusing TypeOEngine.Typedeaf.Desktop.Engine.Services;\nusing OpenTK.Windowing.GraphicsLibraryFramework;\n\nnamespace StarCollector\n{\n    partial class StarCollectorGame : Game\n    {\n        public MouseInputService MouseInputService { get; set; }\n\n        protected void InternalInitialize()\n        {\n            MouseInputService.SetKeyAlias(\"Select\", MouseButton.Left);\n        }\n        protected void InternalCleanup() { }\n    }\n}\n"
+            },
+            {
+              "title": "Keyboard and mouse",
+              "instruction": "The scenes use KeyboardInputService.IsDown for continuous movement and IsPressed for one-time actions. MouseInputService.MousePosition supplies window coordinates; IsPressed(\"Select\") starts the game from the menu, while IsDown(\"Select\") fires continuously in play. We register the alias once on the game."
+            }
+          ]
+        },
+        {
+          "slug": "menu",
+          "title": "Create the menu screen",
+          "description": "Use a scene and a screen-space draw stack for menu UI.",
+          "steps": [
+            {
+              "title": "Replace StartScene code",
+              "instruction": "Open StartScene in Component Browser and choose Open Code in... > External Editor. Replace the entire editable StarCollector/Scenes/StartScene.cs file with this code. It uses the generated scene lifecycle; in particular, InternalUpdate takes dt and InternalDraw takes the canvas. Save the file.",
+              "code": "using TypeOEngine.Typedeaf.Core;\nusing TypeOEngine.Typedeaf.Core.Common;\nusing TypeOEngine.Typedeaf.Core.Engine.Contents;\nusing TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces;\nusing TypeOEngine.Typedeaf.Desktop.Engine.Hardwares;\nusing TypeOEngine.Typedeaf.Desktop.Engine.Services;\nusing TypeOEngine.Typedeaf.TypeOBasic2d.Entities.Drawables;\nusing TypeOBasic2d.Typedeaf.Basic2d.Entities.Drawables.Primitives;\n\nnamespace StarCollector.Scenes\n{\n    partial class StartScene : Scene\n    {\n        public KeyboardInputService Keyboard { get; set; }\n        public MouseInputService Mouse { get; set; }\n\n        protected virtual void InternalInitialize()\n        {\n            var font = ContentLoader.LoadContent\u003cFont\u003e(\"Lato-Regular.ttf\")\n                ?? throw new InvalidOperationException(\"Could not load Lato-Regular.ttf.\");\n            font.FontSize = 24;\n            var ui = CreateDrawStack(\"menu-ui\", \"Menu UI\", 10, true);\n\n            var background = ui.DrawableManager.Create\u003cDrawableRectangle\u003e();\n            background.Position = new Vec2(280, 305);\n            background.Size = new Vec2(460, 70);\n            background.Color = new Color(255, 0, 100, 160);\n\n            var title = ui.DrawableManager.Create\u003cDrawableFont\u003e();\n            title.Font = font;\n            title.Text = \"STAR COLLECTOR\";\n            title.Position = new Vec2(330, 160);\n            title.DrawOrder = 1;\n\n            var instructions = ui.DrawableManager.Create\u003cDrawableFont\u003e();\n            instructions.Font = font;\n            instructions.Text = \"Aim with the mouse; W thrust, S brake, A/D strafe\\nHold left mouse to shoot; avoid enemy shots\\nTouch 5 stars before time runs out\";\n            instructions.Position = new Vec2(280, 210);\n            instructions.DrawOrder = 1;\n\n            var start = ui.DrawableManager.Create\u003cDrawableFont\u003e();\n            start.Font = font;\n            start.Text = \"Click here or press Enter to play\";\n            start.Position = new Vec2(300, 350);\n            start.DrawOrder = 1;\n        }\n\n        protected virtual void InternalUpdate(double dt)\n        {\n            var point = Mouse.MousePosition;\n            if (Keyboard.IsPressed(KeyboardKey.Enter) ||\n                (Mouse.IsPressed(\"Select\") \u0026\u0026 point.X \u003e= 280 \u0026\u0026 point.X \u003c= 740 \u0026\u0026\n                 point.Y \u003e= 305 \u0026\u0026 point.Y \u003c= 375))\n                Scenes.SetScene\u003cPlayScene\u003e();\n        }\n\n        protected virtual void InternalDraw(ICanvas canvas) { }\n        protected override void Cleanup() { }\n        public override void OnEnter(Scene from) { }\n        public override void OnExit(Scene to) { }\n    }\n}\n"
+            },
+            {
+              "title": "Follow the menu",
+              "instruction": "The scene loads the font, creates a Menu UI draw stack with draw order 10 and IgnoreCamera enabled, then adds a background and text to its drawable manager. The default scene stack has order 0. Enter or a click inside the button rectangle switches to the already-initialized PlayScene with Scenes.SetScene<PlayScene>().",
+              "image": {
+                "path": "~/tutorial-assets/star-collector/menu.png",
+                "alt": "The Star Collector menu: a title, three lines of instructions and a blue button reading Click here or press Enter to play.",
+                "caption": "The menu screen of the running game."
+              }
+            }
+          ]
+        },
+        {
+          "slug": "gameplay",
+          "title": "Build the play screen",
+          "description": "Fly, collect stars, fight enemies and display a HUD.",
+          "steps": [
+            {
+              "title": "Replace PlayScene code",
+              "instruction": "Open PlayScene's editable StarCollector/Scenes/PlayScene.cs and replace the entire file with the code below. Save and wait for the build. The scene creates ship, star and enemy entities, uses circle drawables for bullets, and creates a separate screen-space Game UI stack.",
+              "code": "using TypeOEngine.Typedeaf.Core;\nusing TypeOEngine.Typedeaf.Core.Common;\nusing TypeOEngine.Typedeaf.Core.Engine.Contents;\nusing TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces;\nusing TypeOEngine.Typedeaf.Desktop.Engine.Hardwares;\nusing TypeOEngine.Typedeaf.Desktop.Engine.Services;\nusing TypeOEngine.Typedeaf.TypeOBasic2d.Entities.Drawables;\nusing TypeOBasic2d.Typedeaf.Basic2d.Entities.Drawables.Primitives;\nusing StarCollector.Entities;\n\nnamespace StarCollector.Scenes\n{\n    partial class PlayScene : Scene\n    {\n        private const double Width = 1024, Height = 768;\n        public KeyboardInputService Keyboard { get; set; }\n        public MouseInputService Mouse { get; set; }\n\n        private sealed class Bullet\n        {\n            public required DrawableCircle Shape { get; init; }\n            public Vec2 Velocity { get; init; }\n            public bool Friendly { get; init; }\n        }\n\n        private readonly Random random = new Random();\n        private readonly List\u003cBullet\u003e bullets = new List\u003cBullet\u003e();\n        private readonly List\u003cEnemy\u003e enemies = new List\u003cEnemy\u003e();\n        private Ship ship;\n        private Star star;\n        private DrawableFont status;\n        private DrawableFont message;\n        private double fireDelay, spawnDelay, invulnerable;\n        private int score, lives;\n        private double remaining;\n        private bool finished;\n\n        protected virtual void InternalInitialize()\n        {\n            var font = ContentLoader.LoadContent\u003cFont\u003e(\"Lato-Regular.ttf\")\n                ?? throw new InvalidOperationException(\"Could not load Lato-Regular.ttf.\");\n            font.FontSize = 24;\n\n            ship = Entities.Create\u003cShip\u003e();\n            star = Entities.Create\u003cStar\u003e();\n            for (var i = 0; i \u003c 4; i++)\n            {\n                var enemy = Entities.Create\u003cEnemy\u003e();\n                enemy.Active = false;\n                enemies.Add(enemy);\n            }\n\n            var ui = CreateDrawStack(\"game-ui\", \"Game UI\", 10, true);\n            var panel = ui.DrawableManager.Create\u003cDrawableRectangle\u003e();\n            panel.Size = new Vec2(1024, 80);\n            panel.Color = new Color(255, 18, 30, 48);\n            status = ui.DrawableManager.Create\u003cDrawableFont\u003e();\n            status.Font = font;\n            status.Position = new Vec2(15, 60);\n            status.DrawOrder = 1;\n            message = ui.DrawableManager.Create\u003cDrawableFont\u003e();\n            message.Font = font;\n            message.Position = new Vec2(220, 320);\n            message.DrawOrder = 1;\n        }\n\n        public override void OnEnter(Scene from)\n        {\n            ClearCombat();\n            score = 0;\n            lives = 3;\n            remaining = 45;\n            fireDelay = invulnerable = 0;\n            spawnDelay = 2;\n            finished = false;\n            ship.Reset(new Vec2(Width / 2, Height / 2));\n            PlaceStar();\n            message.Text = \"\";\n            UpdateStatus();\n        }\n\n        private void ClearCombat()\n        {\n            foreach (var bullet in bullets) Drawables.Destroy(bullet.Shape);\n            foreach (var enemy in enemies) enemy.Active = false;\n            bullets.Clear();\n        }\n\n        private void PlaceStar()\n        {\n            star.Position = new Vec2(random.Next(40, 984), random.Next(100, 728));\n        }\n\n        protected virtual void InternalUpdate(double dt)\n        {\n            if (Keyboard.IsPressed(KeyboardKey.Escape))\n            {\n                Scenes.SetScene\u003cStartScene\u003e();\n                return;\n            }\n            if (finished)\n            {\n                if (Keyboard.IsPressed(KeyboardKey.R))\n                    OnEnter(this);\n                return;\n            }\n\n            ship.AimAt(Mouse.MousePosition);\n            var strafe = 0;\n            if (Keyboard.IsDown(KeyboardKey.A)) strafe--;\n            if (Keyboard.IsDown(KeyboardKey.D)) strafe++;\n            ship.Move(Keyboard.IsDown(KeyboardKey.W), Keyboard.IsDown(KeyboardKey.S), strafe, dt);\n            ship.Position = new Vec2(Wrap(ship.Position.X, Width), Wrap(ship.Position.Y, Height));\n            ship.AimAt(Mouse.MousePosition);\n\n            fireDelay -= dt;\n            if (Mouse.IsDown(\"Select\") \u0026\u0026 fireDelay \u003c= 0)\n            {\n                Fire(ship.Position + ship.Facing * 22, ship.Facing * 600, true);\n                fireDelay = 0.2;\n            }\n\n            spawnDelay -= dt;\n            if (spawnDelay \u003c= 0 \u0026\u0026 enemies.Any(enemy =\u003e !enemy.Active))\n            {\n                SpawnEnemy();\n                spawnDelay = 4;\n            }\n            invulnerable = Math.Max(0, invulnerable - dt);\n            UpdateEnemies(dt);\n            UpdateBullets(dt);\n\n            if (!finished \u0026\u0026 Overlaps(ship.Position, star.Position, 42))\n            {\n                score++;\n                if (score \u003e= 5)\n                {\n                    finished = true;\n                    message.Text = \"You win! Press R to play again or Esc for menu.\";\n                }\n                else\n                    PlaceStar();\n            }\n\n            remaining = Math.Max(0, remaining - dt);\n            if (remaining \u003c= 0 \u0026\u0026 !finished)\n            {\n                finished = true;\n                message.Text = \"Time\u0027s up! Press R to retry or Esc for menu.\";\n            }\n            UpdateStatus();\n        }\n\n        private void SpawnEnemy()\n        {\n            var enemy = enemies.First(enemy =\u003e !enemy.Active);\n            var side = random.Next(4);\n            enemy.Position = side switch\n            {\n                0 =\u003e new Vec2(20, random.Next(100, 728)),\n                1 =\u003e new Vec2(1004, random.Next(100, 728)),\n                2 =\u003e new Vec2(random.Next(40, 984), 100),\n                _ =\u003e new Vec2(random.Next(40, 984), 748)\n            };\n            enemy.FireDelay = 1;\n            enemy.Active = true;\n        }\n\n        private void UpdateEnemies(double dt)\n        {\n            foreach (var enemy in enemies)\n            {\n                if (!enemy.Active) continue;\n                var direction = ship.Position - enemy.Position;\n                var distance = Math.Sqrt(direction.LengthSquared());\n                if (distance \u003e 0.001)\n                {\n                    direction /= distance;\n                    enemy.Rotation = Math.Atan2(direction.Y, direction.X) * 180 / Math.PI - 90;\n                    if (distance \u003e 200)\n                        enemy.Position += direction * (75 * dt);\n                    enemy.FireDelay -= dt;\n                    if (enemy.FireDelay \u003c= 0)\n                    {\n                        Fire(enemy.Position + direction * 38, direction * 260, false);\n                        enemy.FireDelay = 2;\n                    }\n                }\n            }\n        }\n\n        private void Fire(Vec2 position, Vec2 velocity, bool friendly)\n        {\n            var shape = Drawables.Create\u003cDrawableCircle\u003e();\n            shape.Size = new Vec2(10, 10);\n            shape.Origin = new Vec2(0.5, 0.5);\n            shape.Position = position;\n            shape.Color = friendly ? new Color(255, 80, 220, 255) : new Color(255, 255, 150, 70);\n            bullets.Add(new Bullet { Shape = shape, Velocity = velocity, Friendly = friendly });\n        }\n\n        private void UpdateBullets(double dt)\n        {\n            for (var i = bullets.Count - 1; i \u003e= 0; i--)\n            {\n                var bullet = bullets[i];\n                bullet.Shape.Position += bullet.Velocity * dt;\n                var position = bullet.Shape.Position;\n                var remove = position.X \u003c 0 || position.X \u003e Width || position.Y \u003c 0 || position.Y \u003e Height;\n                if (bullet.Friendly \u0026\u0026 !remove)\n                {\n                    for (var j = enemies.Count - 1; j \u003e= 0; j--)\n                    {\n                        if (!enemies[j].Active || !Overlaps(position, enemies[j].Position, 36)) continue;\n                        enemies[j].Active = false;\n                        remove = true;\n                        break;\n                    }\n                }\n                else if (!bullet.Friendly \u0026\u0026 Overlaps(position, ship.Position, 30))\n                {\n                    remove = true;\n                    if (invulnerable \u003c= 0)\n                    {\n                        lives--;\n                        invulnerable = 1;\n                        if (lives \u003c= 0)\n                        {\n                            finished = true;\n                            message.Text = \"Game over! Press R to retry or Esc for menu.\";\n                        }\n                    }\n                }\n                if (remove)\n                {\n                    Drawables.Destroy(bullet.Shape);\n                    bullets.RemoveAt(i);\n                }\n            }\n        }\n\n        private static bool Overlaps(Vec2 a, Vec2 b, double radius) =\u003e\n            (a - b).LengthSquared() \u003c= radius * radius;\n\n        private static double Wrap(double value, double size) =\u003e ((value % size) + size) % size;\n\n        private void UpdateStatus()\n        {\n            status.Text = $\"Stars: {score}/5     Lives: {lives}     Time: {(int)Math.Ceiling(remaining)}     Esc: menu\";\n        }\n\n        protected virtual void InternalDraw(ICanvas canvas) { }\n        protected override void Cleanup() { }\n        public override void OnExit(Scene to) { }\n    }\n}\n"
+            },
+            {
+              "title": "Trace the controls",
+              "instruction": "Ship.AimAt rotates the upward-facing texture toward the mouse without changing Velocity. Ship.Move adds acceleration along the facing direction for W or sideways for A/D; with no input, the velocity remains unchanged. S reduces the velocity's magnitude to zero without reversing. The scene wraps the ship's center across the fixed 1024 by 768 field. Overlaps checks the distance between ship and star; touching a star increases the score and moves the next star.",
+              "image": {
+                "path": "~/tutorial-assets/star-collector/gameplay.png",
+                "alt": "Star Collector mid-game: a pink ship pointing right, a star, two enemy ships, cyan player bullets, an orange enemy bullet and a HUD bar reading Stars 0/5, Lives 3, Time 39.",
+                "caption": "The ship, a star, enemies, bullets and the HUD during play."
+              }
+            },
+            {
+              "title": "Trace the combat",
+              "instruction": "Holding the left button creates friendly bullets in the facing direction, with a short firing delay. SpawnEnemy activates an available Enemy entity; UpdateEnemies moves active enemies toward the ship and fires orange bullets at it. UpdateBullets removes bullets outside the field, deactivates enemies hit by friendly bullets, and deducts a life when enemy bullets hit the ship. A one-second invulnerability period prevents simultaneous hits from consuming every life."
+            },
+            {
+              "title": "Trace the HUD and end state",
+              "instruction": "UpdateStatus refreshes the score, lives and remaining time. The Game UI stack has draw order 10 and IgnoreCamera enabled, so its panel and font drawables stay in screen coordinates above the default game stack. Five stars win; zero lives or zero time ends the round. OnEnter resets the ship's velocity, deactivates enemies and removes bullets. Press R to restart or Escape to return to StartScene. Leave the window at its default size.",
+              "image": {
+                "path": "~/tutorial-assets/star-collector/game-over.png",
+                "alt": "The end of a round: the HUD shows Stars 1/5, Lives 2, Time 0 and the message \"Time's up! Press R to retry or Esc for menu.\" with the ship, an enemy and a star still visible.",
+                "caption": "The end state when time runs out, with the HUD still on screen."
+              }
+            }
+          ]
+        },
+        {
+          "slug": "run",
+          "title": "Play and experiment",
+          "description": "Run the completed game and explore the code.",
+          "steps": [
+            {
+              "title": "Play a round",
+              "instruction": "Save the project, wait for a successful build, and choose Build > Run Project. Click the menu button or press Enter. Aim with the mouse, use W/S to accelerate or brake, and A/D to accelerate sideways. Turn while coasting to see that your velocity remains unchanged. Hold the left mouse button to shoot enemies and avoid their orange bullets. Fly into five stars before 45 seconds expire or you lose all three lives. Cross a window edge to wrap around; try R after a round and Escape to return to the menu."
+            },
+            {
+              "title": "Experiment",
+              "instruction": "Try changing the acceleration in Ship.cs, or the enemy spawn delay or 45-second time limit in PlayScene.cs. Save and run again. If assets are missing, check that they are in the project-root content folder and that the build copied them to the output; do not add content/ to the LoadContent paths."
+            },
+            {
+              "title": "Inspect the completed project",
+              "instruction": "Extract the download to a writable folder, open StarCollector.typeo in TypeDitor and allow its pinned modules to resolve. The editable entity, game and scene code is under StarCollector, component definitions are under TypeO/components, and content contains the assets and font license. TypeO/code is generated."
+            }
+          ]
+        }
+      ],
+      "project": {
+        "path": "~/tutorial-assets/star-collector/StarCollector.zip",
+        "instructions": "Download and extract the project. Install TypeDitor, the .NET 10 SDK, Git and Python 3; open StarCollector.typeo, allow modules to resolve, and choose Build > Run Project. See README.txt for controls and asset licensing."
+      }
     }
   ]
 }
