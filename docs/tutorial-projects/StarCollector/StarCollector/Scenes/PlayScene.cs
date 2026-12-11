@@ -1,3 +1,4 @@
+using TypeOEngine.Typedeaf.Core.Attributes;
 using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Common;
 using TypeOEngine.Typedeaf.Core.Engine.Contents;
@@ -13,7 +14,9 @@ namespace StarCollector.Scenes
     partial class PlayScene : Scene
     {
         private const double Width = 1024, Height = 768;
+        [TypeOInject]
         public KeyboardInputService Keyboard { get; set; }
+        [TypeOInject]
         public MouseInputService Mouse { get; set; }
 
         private sealed class Bullet

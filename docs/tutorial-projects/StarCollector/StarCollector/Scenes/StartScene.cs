@@ -1,3 +1,4 @@
+using TypeOEngine.Typedeaf.Core.Attributes;
 using TypeOEngine.Typedeaf.Core;
 using TypeOEngine.Typedeaf.Core.Common;
 using TypeOEngine.Typedeaf.Core.Engine.Contents;
@@ -11,7 +12,9 @@ namespace StarCollector.Scenes
 {
     partial class StartScene : Scene
     {
+        [TypeOInject]
         public KeyboardInputService Keyboard { get; set; }
+        [TypeOInject]
         public MouseInputService Mouse { get; set; }
 
         protected virtual void InternalInitialize()
