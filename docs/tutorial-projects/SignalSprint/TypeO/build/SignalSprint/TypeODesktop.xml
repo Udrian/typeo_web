@@ -1,0 +1,807 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TypeODesktop</name>
+    </assembly>
+    <members>
+        <member name="T:TypeOEngine.Typedeaf.Desktop.DesktopModule">
+            <summary>
+            Module that contains interfaces for Window and Keyboard Hardware classes
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.DesktopModule.#ctor">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.DesktopModule.Initialize">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.DesktopModule.Cleanup">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.DesktopModule.LoadExtensions(TypeOEngine.Typedeaf.Core.Engine.TypeO)">
+            <inheritdoc/>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Desktop.DesktopModuleOption">
+            <summary>Options for the desktop module.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.DesktopModuleOption.WindowTitle">
+            <summary>Gets or sets the window title.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.DesktopModuleOption.WindowSize">
+            <summary>Gets or sets the window size.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.DesktopModuleOption.WindowPosition">
+            <summary>Gets or sets the window position on the desktop.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.DesktopModuleOption.WindowFullscreen">
+            <summary>Gets or sets a value indicating whether the window starts in fullscreen.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.DesktopModuleOption.WindowBorderless">
+            <summary>Gets or sets a value indicating whether the window has no border.</summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Desktop.Engine.Graphics.DesktopWindow">
+            <summary>
+            Abstract base class for Desktop windows that can be positioned and in windowed mode
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Graphics.DesktopWindow.Position">
+            <summary>
+            Window position
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Graphics.DesktopWindow.Fullscreen">
+            <summary>
+            Determines if the window should be in fullscreen
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Graphics.DesktopWindow.Borderless">
+            <summary>
+            Determines if the window should be without border
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Graphics.DesktopWindow.Title">
+            <inheritdoc/>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Graphics.DesktopWindow.Size">
+            <inheritdoc/>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Graphics.DesktopWindow.Canvas">
+            <inheritdoc/>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Graphics.DesktopWindow.WindowService">
+            <summary>
+            Gets or sets the service used to create canvases for this window.
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Graphics.DesktopWindow.Set(System.String,TypeOEngine.Typedeaf.Core.Common.Vec2i,TypeOEngine.Typedeaf.Core.Common.Vec2i,System.Boolean,System.Boolean)">
+            <summary>
+            Initialize the Desktop Window
+            </summary>
+            <param name="title">Desktop window title</param>
+            <param name="position">Desktop position for the window</param>
+            <param name="size">Window size</param>
+            <param name="fullscreen">Window fullscreen</param>
+            <param name="borderless">Window borders</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Graphics.DesktopWindow.Initialize">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Graphics.DesktopWindow.Cleanup">
+            <inheritdoc/>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IKeyboardHardware">
+            <summary>
+            Interface for checking current state of keyboard hardware
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IKeyboardHardware.CurrentKeyDownEvent(TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey)">
+            <summary>
+            Check if supplied keyboard object is currently held down
+            </summary>
+            <param name="key">Input key</param>
+            <returns>True if key is down</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IKeyboardHardware.CurrentKeyUpEvent(TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey)">
+            <summary>
+            Check if supplied keyboard object is currently not held down
+            </summary>
+            <param name="key">Input key</param>
+            <returns>True if key is up</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IKeyboardHardware.OldKeyDownEvent(TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey)">
+            <summary>
+            Check if supplied keyboard object was previosly held down last tick
+            </summary>
+            <param name="key">Input key</param>
+            <returns>True if key is down</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IKeyboardHardware.OldKeyUpEvent(TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey)">
+            <summary>
+            Check if supplied keyboard object was previosly not held down last tick
+            </summary>
+            <param name="key">Input key</param>
+            <returns>True if key is up</returns>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IMouseHardware">
+            <summary>Provides access to the mouse hardware state.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IMouseHardware.CurrentMousePosition">
+            <summary>Gets or sets the current mouse position.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IMouseHardware.OldMousePosition">
+            <summary>Gets or sets the mouse position of the previous frame.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IMouseHardware.CurrentWheelPosition">
+            <summary>Gets or sets the current scroll wheel position.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IMouseHardware.OldWheelPosition">
+            <summary>Gets or sets the scroll wheel position of the previous frame.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IMouseHardware.CurrentButtonDownEvent(System.Object)">
+            <summary>Determines whether the button is down in the current state.</summary>
+            <param name="key">The mouse button.</param>
+            <returns><c>true</c> if the button is down.</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IMouseHardware.CurrentButtonUpEvent(System.Object)">
+            <summary>Determines whether the button is up in the current state.</summary>
+            <param name="key">The mouse button.</param>
+            <returns><c>true</c> if the button is up.</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IMouseHardware.OldButtonDownEvent(System.Object)">
+            <summary>Determines whether the button was down in the previous state.</summary>
+            <param name="key">The mouse button.</param>
+            <returns><c>true</c> if the button was down.</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IMouseHardware.OldButtonUpEvent(System.Object)">
+            <summary>Determines whether the button was up in the previous state.</summary>
+            <param name="key">The mouse button.</param>
+            <returns><c>true</c> if the button was up.</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IMouseHardware.SetState(System.Object)">
+            <summary>Updates the hardware with a new mouse state.</summary>
+            <param name="state">The new state, or <c>null</c>.</param>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IWindowHardware">
+            <summary>
+            Interface for Window hardware handling
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.IWindowHardware.CreateWindow">
+            <summary>
+            Initialize a new Window
+            </summary>
+            <returns>The newly created window</returns>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.MouseStateSnapshot">
+            <summary>
+            Immutable snapshot of the mouse position, scroll and button state for the current and previous frame.
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.MouseStateSnapshot.Empty">
+            <summary>Gets a snapshot with zeroed values and no buttons down.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.MouseStateSnapshot.Position">
+            <summary>Gets the current mouse position.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.MouseStateSnapshot.PreviousPosition">
+            <summary>Gets the previous mouse position.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.MouseStateSnapshot.Scroll">
+            <summary>Gets the current scroll value.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.MouseStateSnapshot.PreviousScroll">
+            <summary>Gets the previous scroll value.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.MouseStateSnapshot.#ctor(OpenTK.Mathematics.Vector2,OpenTK.Mathematics.Vector2,OpenTK.Mathematics.Vector2,OpenTK.Mathematics.Vector2,System.Collections.Generic.IEnumerable{OpenTK.Windowing.GraphicsLibraryFramework.MouseButton},System.Collections.Generic.IEnumerable{OpenTK.Windowing.GraphicsLibraryFramework.MouseButton})">
+            <summary>
+            Initializes a new instance of the <see cref="T:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.MouseStateSnapshot"/> class.
+            </summary>
+            <param name="position">The current mouse position.</param>
+            <param name="previousPosition">The previous mouse position.</param>
+            <param name="scroll">The current scroll value.</param>
+            <param name="previousScroll">The previous scroll value.</param>
+            <param name="buttonsDown">The buttons currently down.</param>
+            <param name="previousButtonsDown">The buttons that were down in the previous frame.</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.MouseStateSnapshot.IsButtonDown(OpenTK.Windowing.GraphicsLibraryFramework.MouseButton)">
+            <summary>Determines whether the button is currently down.</summary>
+            <param name="button">The mouse button.</param>
+            <returns><c>true</c> if the button is down.</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.MouseStateSnapshot.WasButtonDown(OpenTK.Windowing.GraphicsLibraryFramework.MouseButton)">
+            <summary>Determines whether the button was down in the previous frame.</summary>
+            <param name="button">The mouse button.</param>
+            <returns><c>true</c> if the button was down.</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.Interfaces.MouseStateSnapshot.IsButtonReleased(OpenTK.Windowing.GraphicsLibraryFramework.MouseButton)">
+            <summary>Determines whether the button was released since the previous frame.</summary>
+            <param name="button">The mouse button.</param>
+            <returns><c>true</c> if the button is up and was down previously.</returns>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey">
+            <summary>Keyboard keys, using GLFW key codes.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Unknown">
+            <summary>An unknown key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Space">
+            <summary>The Space key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Apostrophe">
+            <summary>The Apostrophe key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Comma">
+            <summary>The Comma key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Minus">
+            <summary>The Minus key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Period">
+            <summary>The Period key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Slash">
+            <summary>The Slash key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.D0">
+            <summary>The 0 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.D1">
+            <summary>The 1 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.D2">
+            <summary>The 2 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.D3">
+            <summary>The 3 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.D4">
+            <summary>The 4 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.D5">
+            <summary>The 5 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.D6">
+            <summary>The 6 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.D7">
+            <summary>The 7 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.D8">
+            <summary>The 8 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.D9">
+            <summary>The 9 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Semicolon">
+            <summary>The Semicolon key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Equal">
+            <summary>The Equal key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.A">
+            <summary>The A key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.B">
+            <summary>The B key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.C">
+            <summary>The C key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.D">
+            <summary>The D key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.E">
+            <summary>The E key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F">
+            <summary>The F key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.G">
+            <summary>The G key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.H">
+            <summary>The H key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.I">
+            <summary>The I key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.J">
+            <summary>The J key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.K">
+            <summary>The K key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.L">
+            <summary>The L key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.M">
+            <summary>The M key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.N">
+            <summary>The N key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.O">
+            <summary>The O key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.P">
+            <summary>The P key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Q">
+            <summary>The Q key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.R">
+            <summary>The R key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.S">
+            <summary>The S key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.T">
+            <summary>The T key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.U">
+            <summary>The U key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.V">
+            <summary>The V key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.W">
+            <summary>The W key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.X">
+            <summary>The X key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Y">
+            <summary>The Y key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Z">
+            <summary>The Z key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.LeftBracket">
+            <summary>The Left Bracket key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Backslash">
+            <summary>The Backslash key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.RightBracket">
+            <summary>The Right Bracket key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.GraveAccent">
+            <summary>The Grave Accent key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Escape">
+            <summary>The Escape key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Enter">
+            <summary>The Enter key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Tab">
+            <summary>The Tab key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Backspace">
+            <summary>The Backspace key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Insert">
+            <summary>The Insert key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Delete">
+            <summary>The Delete key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Right">
+            <summary>The Right arrow key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Left">
+            <summary>The Left arrow key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Down">
+            <summary>The Down arrow key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Up">
+            <summary>The Up arrow key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.PageUp">
+            <summary>The Page Up key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.PageDown">
+            <summary>The Page Down key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Home">
+            <summary>The Home key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.End">
+            <summary>The End key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.CapsLock">
+            <summary>The Caps Lock key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.ScrollLock">
+            <summary>The Scroll Lock key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.NumLock">
+            <summary>The Num Lock key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.PrintScreen">
+            <summary>The Print Screen key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Pause">
+            <summary>The Pause key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F1">
+            <summary>The F1 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F2">
+            <summary>The F2 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F3">
+            <summary>The F3 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F4">
+            <summary>The F4 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F5">
+            <summary>The F5 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F6">
+            <summary>The F6 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F7">
+            <summary>The F7 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F8">
+            <summary>The F8 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F9">
+            <summary>The F9 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F10">
+            <summary>The F10 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F11">
+            <summary>The F11 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F12">
+            <summary>The F12 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F13">
+            <summary>The F13 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F14">
+            <summary>The F14 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F15">
+            <summary>The F15 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F16">
+            <summary>The F16 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F17">
+            <summary>The F17 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F18">
+            <summary>The F18 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F19">
+            <summary>The F19 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F20">
+            <summary>The F20 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F21">
+            <summary>The F21 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F22">
+            <summary>The F22 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F23">
+            <summary>The F23 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F24">
+            <summary>The F24 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.F25">
+            <summary>The F25 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPad0">
+            <summary>The keypad 0 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPad1">
+            <summary>The keypad 1 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPad2">
+            <summary>The keypad 2 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPad3">
+            <summary>The keypad 3 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPad4">
+            <summary>The keypad 4 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPad5">
+            <summary>The keypad 5 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPad6">
+            <summary>The keypad 6 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPad7">
+            <summary>The keypad 7 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPad8">
+            <summary>The keypad 8 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPad9">
+            <summary>The keypad 9 key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPadDecimal">
+            <summary>The keypad Decimal key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPadDivide">
+            <summary>The keypad Divide key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPadMultiply">
+            <summary>The keypad Multiply key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPadSubtract">
+            <summary>The keypad Subtract key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPadAdd">
+            <summary>The keypad Add key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPadEnter">
+            <summary>The keypad Enter key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.KeyPadEqual">
+            <summary>The keypad Equal key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.LeftShift">
+            <summary>The Left Shift key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.LeftControl">
+            <summary>The Left Control key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.LeftAlt">
+            <summary>The Left Alt key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.LeftSuper">
+            <summary>The Left Super (Windows) key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.RightShift">
+            <summary>The Right Shift key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.RightControl">
+            <summary>The Right Control key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.RightAlt">
+            <summary>The Right Alt key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.RightSuper">
+            <summary>The Right Super (Windows) key.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey.Menu">
+            <summary>The Menu key.</summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputEvent">
+            <summary>Describes a physical keyboard input.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputEvent.#ctor">
+            <summary>Creates a configurable keyboard payload with an unknown key.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputEvent.#ctor(TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey)">
+            <summary>Creates an event for the specified key.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputEvent.Key">
+            <summary>Gets or sets the physical key.</summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputEvent">
+            <summary>Describes a physical mouse button input.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputEvent.#ctor">
+            <summary>Creates a configurable mouse payload with the left button.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputEvent.#ctor(OpenTK.Windowing.GraphicsLibraryFramework.MouseButton)">
+            <summary>Creates an event for the specified button.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputEvent.Button">
+            <summary>Gets or sets the physical button.</summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService">
+            <summary>
+            Service for more easily handling Keyboard inputs
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.KeyPressed">
+            <summary>Raised when a physical key is pressed.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.KeyReleased">
+            <summary>Raised when a physical key is released.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.KeyHeld">
+            <summary>Raised each frame while a physical key is held.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.MatchesKeyAlias(System.Object,TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey)">
+            <summary>Checks whether a physical key matches a configured alias; unknown aliases do not match.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.KeyboardHardware">
+            <summary>
+            The low level keyboard handling implementation
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.KeyConverter">
+            <summary>
+            Key converter to map high level to low level conversation
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.Initialize">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.Cleanup">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.SetKeyAlias(System.Object,TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey)">
+            <summary>
+            Set a key alias for easier key mapping management
+            </summary>
+            <param name="input">Input alias to map the key to</param>
+            <param name="key">Low level key to map</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.IsDown(System.Object)">
+            <summary>
+            True when input is held down
+            </summary>
+            <param name="input">Input alias to check</param>
+            <returns>True when input is held down</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.IsDown(TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey)">
+            <summary>
+            True when input is held down
+            </summary>
+            <param name="input">Input key to check</param>
+            <returns>True when input is held down</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.IsPressed(System.Object)">
+            <summary>
+            True when input is pressed
+            </summary>
+            <param name="input">Input alias to check</param>
+            <returns>True when input is pressed</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.IsPressed(TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey)">
+            <summary>
+            True when input is pressed
+            </summary>
+            <param name="input">Input key to check</param>
+            <returns>True when input is pressed</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.IsReleased(System.Object)">
+            <summary>
+            True when input is released
+            </summary>
+            <param name="input">Input alias to check</param>
+            <returns>True when input is released</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.KeyboardInputService.IsReleased(TypeOEngine.Typedeaf.Desktop.Engine.Hardwares.KeyboardKey)">
+            <summary>
+            True when input is released
+            </summary>
+            <param name="input">Input alias to check</param>
+            <returns>True when input is released</returns>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService">
+            <summary>Service that exposes mouse position, wheel and button state.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.ButtonPressed">
+            <summary>Raised when a physical mouse button is pressed.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.ButtonReleased">
+            <summary>Raised when a physical mouse button is released.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.ButtonHeld">
+            <summary>Raised each frame while a physical mouse button is held.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.MatchesKeyAlias(System.Object,OpenTK.Windowing.GraphicsLibraryFramework.MouseButton)">
+            <summary>Checks whether a physical button matches a configured alias; unknown aliases do not match.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.MouseHardware">
+            <summary>Gets or sets the mouse hardware.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.KeyConverter">
+            <summary>Gets or sets the converter that maps input aliases to hardware buttons.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.MousePosition">
+            <summary>Gets the current mouse position.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.MousePositionRelative">
+            <summary>Gets the mouse movement since the previous frame.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.WheelPosition">
+            <summary>Gets the current scroll wheel position.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.WheelPositionRelative">
+            <summary>Gets the scroll wheel movement since the previous frame.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.Initialize">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.Cleanup">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.SetKeyAlias(System.Object,System.Object)">
+            <summary>Maps an input to a hardware mouse button.</summary>
+            <param name="input">The input to alias.</param>
+            <param name="key">The mouse button it maps to.</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.RemoveKeyAlias(System.Object)">
+            <summary>
+            Removes a key alias.
+            </summary>
+            <param name="input">The key alias to remove.</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.ClearKeyAliases">
+            <summary>
+            Clears all key aliases registered with the key converter.
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.IsDown(System.Object)">
+            <summary>Determines whether the input is currently held down.</summary>
+            <param name="input">The input to check.</param>
+            <returns><c>true</c> if the input is down.</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.IsPressed(System.Object)">
+            <summary>Determines whether the input was pressed this frame.</summary>
+            <param name="input">The input to check.</param>
+            <returns><c>true</c> if the input went down this frame.</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.MouseInputService.IsReleased(System.Object)">
+            <summary>Determines whether the input was released this frame.</summary>
+            <param name="input">The input to check.</param>
+            <returns><c>true</c> if the input went up this frame.</returns>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Desktop.Engine.Services.WindowService">
+            <summary>
+            Services for creating Windows
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.WindowService.WindowHardware">
+            <summary>Gets or sets the window hardware used to create windows.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Desktop.Engine.Services.WindowService.Game">
+            <summary>Gets or sets the game this service belongs to.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.WindowService.Initialize">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.WindowService.Cleanup">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.WindowService.CreateWindow">
+            <summary>
+            Create a new Window with title of Game name and with a size of 800x600
+            </summary>
+            <returns>Newly created Window</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.WindowService.CreateWindow(System.String,TypeOEngine.Typedeaf.Core.Common.Vec2i,TypeOEngine.Typedeaf.Core.Common.Vec2i,System.Boolean,System.Boolean)">
+            <summary>
+            Create a new Window and display it
+            </summary>
+            <param name="title">Text to show on Title bar</param>
+            <param name="position">Desktop position to show the window in</param>
+            <param name="size">Window size</param>
+            <param name="fullscreen">True to start window in fullscreen mode</param>
+            <param name="borderless">True to have no border on the window</param>
+            <returns>Newly created Window</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.WindowService.CreateCanvas(TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces.IWindow)">
+            <summary>
+            Creates a new Canvas tied to a window that covers the entire screen
+            </summary>
+            <param name="window">Window to attach Canvas to</param>
+            <returns>The newly created Canvas</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Desktop.Engine.Services.WindowService.CreateCanvas(TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces.IWindow,TypeOEngine.Typedeaf.Core.Common.Rectangle)">
+            <summary>
+            Creates a new Canvas tied to a window that covers the size of the viewport
+            </summary>
+            <param name="window">Window to attach Canvas to</param>
+            <param name="viewport">Canvas viewport</param>
+            <returns>The newly created Canvas</returns>
+        </member>
+    </members>
+</doc>

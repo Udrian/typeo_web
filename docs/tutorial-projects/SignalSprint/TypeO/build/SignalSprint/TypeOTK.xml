@@ -1,0 +1,544 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TypeOTK</name>
+    </assembly>
+    <members>
+        <member name="T:TypeOEngine.Typedeaf.TK.Contents.TKFont">
+            <summary>
+            OpenTK implementation of Font
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Contents.TKFont.FontSize">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Contents.TKFont.Load(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Contents.TKFont.Cleanup">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Contents.TKFont.MeasureString(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Contents.TKFont.Draw(System.String,TypeOEngine.Typedeaf.Core.Common.Vec2,TypeOEngine.Typedeaf.Core.Common.Vec2,TypeOEngine.Typedeaf.Core.Common.Color,TypeOEngine.Typedeaf.Core.Entities.Flipped,System.Double,System.Nullable{TypeOEngine.Typedeaf.Core.Common.Vec2},System.Nullable{TypeOEngine.Typedeaf.Core.Common.Rectangle})">
+            <summary>
+            Draws the text with its top left corner at the position, where the position origin is the bottom left of the viewport
+            </summary>
+            <param name="text">Text to draw</param>
+            <param name="position">Top left position of the text</param>
+            <param name="scale">The scaling amount</param>
+            <param name="color">Color of the text</param>
+            <param name="flipped">How the text should be flipped</param>
+            <param name="rotation">Rotation angle in degrees.</param>
+            <param name="origin">Local text offset used as the rotation pivot.</param>
+            <param name="clipRect">Optional local rectangle to clip the text to.</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Contents.TKFont.DrawTransformed(System.String,TypeOEngine.Typedeaf.Core.Common.Vec2,TypeOEngine.Typedeaf.Core.Common.Color,TypeOEngine.Typedeaf.Core.Entities.Flipped,OpenTK.Mathematics.Matrix4,TypeOEngine.Typedeaf.Core.Common.Vec2,System.Double,System.Single,System.Nullable{TypeOEngine.Typedeaf.Core.Common.Rectangle})">
+            <summary>
+            Draws text with a local-to-world matrix and canvas camera transform.
+            </summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.Contents.TKTexture">
+            <summary>
+            OpenTK implementation of Texture
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Contents.TKTexture.Load(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Contents.TKTexture.Create(TypeOEngine.Typedeaf.Core.Common.Vec2i,System.Byte[])">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Contents.TKTexture.Cleanup">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Contents.TKTexture.Use(OpenTK.Graphics.OpenGL4.TextureUnit)">
+            <summary>
+            Activate the usage of the texture in OpenGL
+            </summary>
+            <param name="unit">Shader TextureUnit to bind the texture to</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Contents.TKTexture.Save(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Contents.TKTexture.PixelAt(System.Int32,System.Int32)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Contents.TKTexture.FlipVertical">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Contents.TKTexture.FlipHorizontal">
+            <inheritdoc/>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.Engine.Graphics.Interfaces.IVertex">
+            <summary>
+            Interface for Vertices
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Interfaces.IVertex.Size">
+            <summary>
+            Calculate the memory size of each Vertex
+            </summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.IndicedPrimitive`1">
+            <summary>
+            Base class for indiced GL primitives
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.IndicedPrimitive`1.Indices">
+            <summary>
+            Verticies indices associated with the Primitive
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.IndicedPrimitive`1.Wireframe">
+            <summary>
+            Draw Primitive as wireframe, default to false
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.IndicedPrimitive`1.#ctor(System.Int32,System.Int32)">
+            <summary>
+            <inheritdoc/>
+            </summary>
+            <param name="vertexCount"><inheritdoc/></param>
+            <param name="indiceCount">The number of indices</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.IndicedPrimitive`1.CreateBuffers">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.IndicedPrimitive`1.PreDraw">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.IndicedPrimitive`1.InternalDraw">
+            <inheritdoc/>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.Primitive`1">
+            <summary>
+            Base class for GL Primitives
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.Primitive`1.Vertices">
+            <summary>
+            Verticies associated with the Primitive
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.Primitive`1.PrimitiveDrawType">
+            <summary>
+            Determines the way that the vertexes will be drawn in the shader
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.Primitive`1.PrimitiveType">
+            <summary>
+            OpenGL PrimitiveType set by PrimitiveDrawType in PreDraw
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.Primitive`1.#ctor(System.Int32,TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.PrimitiveDrawType)">
+            <summary>
+            Create a uninitialized Primitive of specified length
+            </summary>
+            <param name="vertexCount">The number of vertices</param>
+            <param name="primitiveDrawType">How the primitives should be drawn; Point, Line or Triangle. Defaults to Line</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.Primitive`1.CreateBuffers">
+            <summary>
+            Creates the GL objects of the Primitive in the current GL context
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.Primitive`1.Draw">
+            <summary>
+            Draws the primitive by perforing: pre, draw and post methods
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.Primitive`1.PreDraw">
+            <summary>
+            Called before InternalDraw() used to prepare the draw function
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.Primitive`1.InternalDraw">
+            <summary>
+            Draws the primitive
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.Primitive`1.PostDraw">
+            <summary>
+            Called after InternalDraw() used to cleanup the draw function
+            </summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.PrimitiveDrawType">
+            <summary>
+            Determines the way that primitives are drawn
+            </summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.PrimitiveDrawType.Point">
+            <summary>
+            Draw vertices as points
+            </summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.PrimitiveDrawType.Line">
+            <summary>
+            Draw lines between vertices
+            </summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.PrimitiveDrawType.Triangle">
+            <summary>
+            Draw triangles between vertices, use indices to determine triangle order
+            </summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.RectanglePrimitive">
+            <summary>
+            Rectanglugar GL Primitive
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.RectanglePrimitive.Size">
+            <summary>
+            Width and Height of the Rectangle
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.RectanglePrimitive.#ctor">
+            <summary>
+            Rectangle primitive with a width and height of 1
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.RectanglePrimitive.#ctor(TypeOEngine.Typedeaf.Core.Common.Vec2)">
+            <summary>
+            Rectangle primitive with a specified size
+            </summary>
+            <param name="size">Width and Height of the Rectangle</param>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.TexturedPrimitive">
+            <summary>
+            Textured GL primitive
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.TexturedPrimitive.Size">
+            <summary>
+            Width and Height of the Rectangle
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.TexturedPrimitive.#ctor">
+            <summary>
+            Rectangle primitive with a width and height of 1
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.TexturedPrimitive.#ctor(TypeOEngine.Typedeaf.Core.Common.Vec2)">
+            <summary>
+            Rectangle primitive with a specified size
+            </summary>
+            <param name="size">Width and Height of the Rectangle</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.TexturedPrimitive.PreDraw">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Primitives.TexturedPrimitive.PostDraw">
+            <inheritdoc/>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader">
+            <summary>Compiles and links a vertex/fragment shader program and sets uniforms on it.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader.VertexShaderSourcePath">
+            <summary>Gets the path of the vertex shader source file.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader.VertexShaderSource">
+            <summary>Gets the vertex shader source code.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader.FragmentShaderSourcePath">
+            <summary>Gets the path of the fragment shader source file.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader.FragmentShaderSource">
+            <summary>Gets the fragment shader source code.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader.Handle">
+            <summary>Gets the OpenGL program handle.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader.#ctor(System.String,System.String)">
+            <summary>Initializes a new instance of the <see cref="T:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader"/> class by loading and linking the shader sources.</summary>
+            <param name="vertexShaderSourcePath">The path of the vertex shader source.</param>
+            <param name="fragmentShaderSourcePath">The path of the fragment shader source.</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader.Set(System.String,System.Int32)">
+            <summary>Sets an integer uniform.</summary>
+            <param name="name">The uniform name.</param>
+            <param name="value">The value.</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader.Set(System.String,System.Single)">
+            <summary>Sets a float uniform.</summary>
+            <param name="name">The uniform name.</param>
+            <param name="value">The value.</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader.Set(System.String,TypeOEngine.Typedeaf.Core.Common.Color)">
+            <summary>Sets a vec4 uniform from a color.</summary>
+            <param name="name">The uniform name.</param>
+            <param name="value">The color.</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader.Set(System.String,System.Double,System.Double,System.Double,System.Double)">
+            <summary>Sets a vec4 uniform.</summary>
+            <param name="name">The uniform name.</param>
+            <param name="x">The X component.</param>
+            <param name="y">The Y component.</param>
+            <param name="z">The Z component.</param>
+            <param name="w">The W component.</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader.Set(System.String,TypeOEngine.Typedeaf.Core.Common.Vec3)">
+            <summary>Sets a vec3 uniform.</summary>
+            <param name="name">The uniform name.</param>
+            <param name="value">The vector.</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader.Set(System.String,OpenTK.Mathematics.Matrix4)">
+            <summary>Sets a mat4 uniform.</summary>
+            <param name="name">The uniform name.</param>
+            <param name="matrix">The matrix.</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader.Cleanup">
+            <summary>Deletes the OpenGL program.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Shader.Use">
+            <summary>Activates this program for subsequent draw calls.</summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.Engine.Graphics.TexturedVertex">
+            <summary>
+            Default Vertex implementation, contains Position
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.TexturedVertex.Size">
+            <inheritdoc/>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.TexturedVertex.Position">
+            <summary>
+            Vertex Position
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.TexturedVertex.TexCoord">
+            <summary>
+            Vertex Position
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TexturedVertex.#ctor(TypeOEngine.Typedeaf.Core.Common.Vec3,TypeOEngine.Typedeaf.Core.Common.Vec2)">
+            <summary>
+            Vertex Constructor
+            </summary>
+            <param name="position">Vertex Position</param>
+            <param name="texCoord">Texture coordinate</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TexturedVertex.#ctor(System.Double,System.Double,System.Double,System.Double,System.Double)">
+            <summary>
+            Vertex Constructor
+            </summary>
+            <param name="x">Vertex X pos</param>
+            <param name="y">Vertex Y pos</param>
+            <param name="z">Vertex Z pos</param>
+            <param name="tx">Texture X coordinate</param>
+            <param name="ty">Texture Y coordinate</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TexturedVertex.#ctor(TypeOEngine.Typedeaf.Core.Common.Vec2,TypeOEngine.Typedeaf.Core.Common.Vec2)">
+            <summary>
+            Vertex Constructor
+            </summary>
+            <param name="position">Vertex Position</param>
+            <param name="texCoord">Texture coordinate</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TexturedVertex.#ctor(System.Double,System.Double,System.Double,System.Double)">
+            <summary>
+            Vertex Constructor
+            </summary>
+            <param name="x">Vertex X pos</param>
+            <param name="y">Vertex Y pos</param>
+            <param name="tx">Texture X coordinate</param>
+            <param name="ty">Texture Y coordinate</param>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas">
+            <summary>
+            TK Implementation of Canvas, contains the supplied TKGame object
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.TKGame">
+            <summary>
+            TKGame attached to the Canvas
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.Shader">
+            <summary>Gets the shader used for untextured primitives.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.TextureShader">
+            <summary>Gets the shader used for textured drawing.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.ViewMatrix">
+            <summary>Gets or sets the view matrix.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.ProjectionMatrix">
+            <summary>Gets or sets the projection matrix.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.Game">
+            <summary>Gets or sets the game this canvas belongs to.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.#ctor(TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces.IWindow,TypeOEngine.Typedeaf.Core.Common.Rectangle,TypeOEngine.Typedeaf.TK.TKGameWindow)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.#ctor(TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces.IWindow,TypeOEngine.Typedeaf.Core.Common.Rectangle,TypeOEngine.Typedeaf.TK.TKGameWindow,System.String)">
+            <summary>Creates a canvas using the specified base directory for shader files.</summary>
+            <param name="window">The window associated with the canvas.</param>
+            <param name="viewport">The canvas viewport.</param>
+            <param name="tKGame">The associated game window.</param>
+            <param name="shaderBasePath">The shader base directory, or null to use the application directory.</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.Initialize">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.Cleanup">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.EnsureStencilBuffer">
+            <summary>
+            Ensures the currently bound framebuffer has stencil storage, attaching it temporarily when needed.
+            </summary>
+            <returns><see langword="true"/> if the framebuffer has stencil storage; otherwise, <see langword="false"/>.</returns>
+            <remarks>Pair a successful call with <see cref="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.ReleaseStencilBuffer"/>.</remarks>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.ReleaseStencilBuffer">
+            <summary>
+            Releases the stencil attachment acquired by <see cref="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.EnsureStencilBuffer"/>.
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.Clear(TypeOEngine.Typedeaf.Core.Common.Color)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.Present">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.PreDraw">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.UpdateProjection">
+            <summary>
+            Rebuilds the projection so one world unit maps to one viewport unit, e.g. after the viewport was resized.
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.PostDraw">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKCanvas.Screenshot(TypeOEngine.Typedeaf.Core.Common.Rectangle)">
+            <inheritdoc/>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKFontRenderer">
+            <summary>
+            OpenTK renderer and texture manager used by FontStashSharp to draw glyph quads
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKFontRenderer.Begin(System.Single,System.Single)">
+            <summary>
+            Sets the origin the glyph quads are drawn relative to. Glyph space is y-down, the screen is y-up.
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.TKFontRenderer.Begin(System.Single,System.Single,TypeOEngine.Typedeaf.Core.Entities.Flipped)">
+            <summary>
+            Sets the origin the glyph quads are drawn relative to. Glyph space is y-down, the screen is y-up.
+            </summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.Engine.Graphics.Vertex">
+            <summary>
+            Default Vertex implementation, contains Position
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Vertex.Size">
+            <inheritdoc/>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Graphics.Vertex.Position">
+            <summary>
+            Vertex Position
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Vertex.#ctor(TypeOEngine.Typedeaf.Core.Common.Vec3)">
+            <summary>
+            Vertex Constructor
+            </summary>
+            <param name="position">Vertex Position</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Vertex.#ctor(System.Double,System.Double,System.Double)">
+            <summary>
+            Vertex Constructor
+            </summary>
+            <param name="x"></param>
+            <param name="y"></param>
+            <param name="z"></param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Vertex.#ctor(TypeOEngine.Typedeaf.Core.Common.Vec2)">
+            <summary>
+            Vertex Constructor
+            </summary>
+            <param name="position">Vertex Position</param>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Graphics.Vertex.#ctor(System.Double,System.Double)">
+            <summary>
+            Vertex Constructor
+            </summary>
+            <param name="x"></param>
+            <param name="y"></param>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.Engine.Services.TKGameService">
+            <summary>
+            Service that holds a instance to the OpenTK Game window implementation
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Services.TKGameService.TKGames">
+            <summary>
+            List of currently open Game Windows
+            </summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.TK.Engine.Services.TKGameService.Pause">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Services.TKGameService.#ctor">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Services.TKGameService.Initialize">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Services.TKGameService.Cleanup">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Services.TKGameService.CreateTKGameWindow(OpenTK.Windowing.Desktop.NativeWindowSettings)">
+            <summary>
+            Creates a new Native TK Game Window
+            </summary>
+            <param name="nativeWindowSettings">Window settings</param>
+            <returns>The newly created window</returns>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.Engine.Services.TKGameService.Update(System.Double)">
+            <inheritdoc/>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.TKGameWindow">
+            <summary>
+            TypeOTK inherited OpenTK NativeWindow
+            </summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.TKModule">
+            <summary>
+            Module implementing low level Hardware through OpenTK
+            </summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.TKModule.Initialize">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.TKModule.Cleanup">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.TK.TKModule.LoadExtensions(TypeOEngine.Typedeaf.Core.Engine.TypeO)">
+            <inheritdoc/>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.TK.TKModuleOption">
+            <summary>Options for the TK module.</summary>
+        </member>
+        <member name="T:TypeOTK.Typedeaf.TK.Engine.Graphics.TKGLHelper">
+            <summary>OpenGL helper methods.</summary>
+        </member>
+        <member name="P:TypeOTK.Typedeaf.TK.Engine.Graphics.TKGLHelper.ContextGeneration">
+            <summary>
+            Incremented each time a canvas sets up a new GL context, invalidates cached GL object handles
+            </summary>
+        </member>
+        <member name="M:TypeOTK.Typedeaf.TK.Engine.Graphics.TKGLHelper.CheckGLError(System.String,System.Nullable{OpenTK.Graphics.OpenGL4.ErrorCode})">
+            <summary>Throws if OpenGL reports an error (debug builds only).</summary>
+            <param name="message">Optional text appended to the exception message.</param>
+            <param name="expectedError">An error code that is tolerated.</param>
+        </member>
+    </members>
+</doc>

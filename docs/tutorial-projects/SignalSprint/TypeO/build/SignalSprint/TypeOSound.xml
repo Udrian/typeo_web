@@ -1,0 +1,233 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TypeOSound</name>
+    </assembly>
+    <members>
+        <member name="T:TypeOEngine.Typedeaf.Sound.Contents.Sound">
+            <summary>Audio content stored in an OpenAL buffer.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Contents.Sound.Channels">
+            <summary>Number of interleaved audio channels.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Contents.Sound.SampleRate">
+            <summary>Number of audio frames per second.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Contents.Sound.Duration">
+            <summary>Duration of the decoded audio.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Contents.Sound.BufferHandle">
+            <summary>OpenAL buffer handle, valid until the content is unloaded or the module is cleaned up.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Contents.Sound.AudioContext">
+            <summary>OpenAL context that owns the buffer.</summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Sound.Contents.TKSound">
+            <summary>Loads WAV, Ogg Vorbis and MP3 files into an OpenAL buffer.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Contents.TKSound.BufferHandle">
+            <inheritdoc/>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Contents.TKSound.AudioContext">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Contents.TKSound.Load(System.String)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Contents.TKSound.Cleanup">
+            <inheritdoc/>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Sound.Sound">
+            <summary>Plays sound content as a child of a scene, entity, or another logic.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Sound.Parent">
+            <summary>Gets or sets the component's owning scene, entity, or logic.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Sound.ContentLoader">
+            <summary>Gets the game's content loader.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Sound.Content">
+            <summary>Gets or sets the sound to play. Changing it releases existing playbacks.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Sound.Volume">
+            <summary>Gets or sets the non-negative linear volume.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Sound.Pitch">
+            <summary>Gets or sets the positive playback rate multiplier.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Sound.Looping">
+            <summary>Gets or sets whether playbacks repeat until stopped.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Sound.AutoPlay">
+            <summary>Gets or sets whether playback starts after initialization.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Sound.AllowOverlap">
+            <summary>Gets or sets whether a play request can overlap existing playbacks.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Sound.Pause">
+            <summary>Pauses or resumes this component and its current playbacks.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Sound.OnPlay">
+            <summary>Raised whenever a playback starts.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Sound.OnPause">
+            <summary>Raised when active playbacks are paused.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Sound.OnResume">
+            <summary>Raised when paused playbacks are resumed.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Sound.OnStop">
+            <summary>Raised for each explicitly stopped playback.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.Sound.OnComplete">
+            <summary>Raised once for each naturally completed playback.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.Initialize">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.Play">
+            <summary>Starts a playback of the configured sound.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.Stop">
+            <summary>Stops and releases all current playbacks.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.Resume">
+            <summary>Resumes paused playback and updates.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.Update(System.Double)">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.Cleanup">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.CreatePlayback(TypeOEngine.Typedeaf.Sound.Contents.Sound)">
+            <summary>Creates an initially idle playback for loaded sound content.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.Play(TypeOEngine.Typedeaf.Sound.Contents.Sound)">
+            <summary>Creates and starts an independent playback.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.Play(TypeOEngine.Typedeaf.Sound.SoundPlayback)">
+            <summary>Starts or resumes a playback.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.PausePlayback(TypeOEngine.Typedeaf.Sound.SoundPlayback)">
+            <summary>Pauses a playback.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.Stop(TypeOEngine.Typedeaf.Sound.SoundPlayback)">
+            <summary>Stops a playback.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.GetState(TypeOEngine.Typedeaf.Sound.SoundPlayback)">
+            <summary>Gets a playback's state.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.GetVolume(TypeOEngine.Typedeaf.Sound.SoundPlayback)">
+            <summary>Gets the playback's linear gain.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.SetVolume(TypeOEngine.Typedeaf.Sound.SoundPlayback,System.Single)">
+            <summary>Sets the playback's finite, non-negative linear gain.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.GetPitch(TypeOEngine.Typedeaf.Sound.SoundPlayback)">
+            <summary>Gets the playback's rate multiplier.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.SetPitch(TypeOEngine.Typedeaf.Sound.SoundPlayback,System.Single)">
+            <summary>Sets the playback's finite, positive rate multiplier.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.GetLooping(TypeOEngine.Typedeaf.Sound.SoundPlayback)">
+            <summary>Gets whether the playback repeats.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.SetLooping(TypeOEngine.Typedeaf.Sound.SoundPlayback,System.Boolean)">
+            <summary>Sets whether the playback repeats.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.Sound.Release(TypeOEngine.Typedeaf.Sound.SoundPlayback)">
+            <summary>Releases a playback; safe to call more than once.</summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Sound.SoundFilePlayer">
+            <summary>Plays and seeks an audio file independently of a game context.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundFilePlayer.#ctor(System.String)">
+            <summary>Decodes a supported audio file and prepares it for playback.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.SoundFilePlayer.Duration">
+            <summary>Gets the total duration.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.SoundFilePlayer.IsPlaying">
+            <summary>Gets whether audio is currently playing.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.SoundFilePlayer.IsPaused">
+            <summary>Gets whether audio is paused.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.SoundFilePlayer.Position">
+            <summary>Gets or sets the playback position.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundFilePlayer.Play">
+            <summary>Starts or resumes playback.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundFilePlayer.Pause">
+            <summary>Pauses playback.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundFilePlayer.Stop">
+            <summary>Stops playback and returns to the beginning.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundFilePlayer.Dispose">
+            <summary>Releases the audio source, buffer and device.</summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Sound.SoundManager">
+            <summary>Owns and manages the lifetime of a parent's sound objects.</summary>
+        </member>
+        <member name="P:TypeOEngine.Typedeaf.Sound.SoundManager.Parent">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundManager.Initialize">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundManager.Cleanup">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundManager.Create``1(System.String)">
+            <summary>Creates a sound owned by this manager's parent.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundManager.Create(System.Type,System.String)">
+            <summary>Creates a sound of the specified runtime type.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundManager.GetSoundByID``1(System.String)">
+            <summary>Gets an owned sound by its full hierarchical identifier.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundManager.Destroy(TypeOEngine.Typedeaf.Sound.Sound)">
+            <summary>Destroys an owned sound.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundManager.Clear">
+            <summary>Destroys all sounds owned by this manager.</summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Sound.SoundModule">
+            <summary>Entry point for the TypeOSound runtime module.</summary>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundModule.Initialize">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundModule.Cleanup">
+            <inheritdoc/>
+        </member>
+        <member name="M:TypeOEngine.Typedeaf.Sound.SoundModule.LoadExtensions(TypeOEngine.Typedeaf.Core.Engine.TypeO)">
+            <inheritdoc/>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Sound.SoundModuleOption">
+            <summary>Options for the TypeOSound runtime module.</summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Sound.SoundPlaybackState">
+            <summary>Playback state of a sound instance.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Sound.SoundPlaybackState.Initial">
+            <summary>The instance has not yet been played.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Sound.SoundPlaybackState.Playing">
+            <summary>The instance is playing.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Sound.SoundPlaybackState.Paused">
+            <summary>The instance is paused.</summary>
+        </member>
+        <member name="F:TypeOEngine.Typedeaf.Sound.SoundPlaybackState.Stopped">
+            <summary>The instance has stopped or finished playing.</summary>
+        </member>
+        <member name="T:TypeOEngine.Typedeaf.Sound.SoundPlayback">
+            <summary>Identifies one playback instance owned by a <see cref="T:TypeOEngine.Typedeaf.Sound.Sound"/>.</summary>
+        </member>
+    </members>
+</doc>

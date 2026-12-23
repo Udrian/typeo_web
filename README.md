@@ -90,6 +90,17 @@ Package its contents in the same way into
 `src/TypeO.Web/wwwroot/tutorial-assets/star-collector/StarCollector.zip`, including the content
 assets and their license but excluding build outputs and machine-specific module caches.
 
+Chapter 4's project is maintained in [`docs/tutorial-projects/SignalSprint`](docs/tutorial-projects/SignalSprint).
+Package it into `src/TypeO.Web/wwwroot/tutorial-assets/signal-sprint/SignalSprint.zip`, including
+the component definitions, generated code, content and font license. Exclude build outputs,
+editor caches, backups, local overrides and machine-specific project references.
+The separate [`docs/tutorial-projects/SignalSprintStarter`](docs/tutorial-projects/SignalSprintStarter)
+is the runnable starting point for the chapter; package it with the same exclusions as
+`src/TypeO.Web/wwwroot/tutorial-assets/signal-sprint/SignalSprintStarter.zip`.
+When changing the finished C# sources, update the corresponding full-file code blocks in
+`tutorials.json` as well. `content/signal-sheet.png` is the artwork shared by
+both projects; keep the tutorial's separate preview image in sync when replacing it.
+
 ## Module documentation
 
 The documentation browser is driven by two things:

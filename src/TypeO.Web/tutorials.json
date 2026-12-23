@@ -493,6 +493,328 @@
         "path": "~/tutorial-assets/star-collector/StarCollector.zip",
         "instructions": "Download and extract the project. Install TypeDitor, the .NET 10 SDK, Git and Python 3; open StarCollector.typeo, allow modules to resolve, and choose Build > Run Project. See README.txt for controls and asset licensing."
       }
+    },
+    {
+      "slug": "signal-sprint",
+      "title": "Chapter 4: Signal Sprint",
+      "description": "Build a multi-screen game with Logic, Graph, Sound and Timeline animation.",
+      "sections": [
+        {
+          "slug": "setup",
+          "title": "Start a new game",
+          "description": "Open the starter project and check its modules and assets.",
+          "steps": [
+            {
+              "title": "What you will make",
+              "instruction": "Build a new game, separate from the previous chapters. Move a cyan player with WASD or the arrow keys, collect eight pulsing signals in 45 seconds, and avoid three pursuing drones. The game has three lives, a start screen and a results screen with retry and menu controls."
+            },
+            {
+              "title": "Download the starter",
+              "instruction": "Install TypeDitor, the .NET 10 SDK, Git and Python 3. Download and extract the starter to a writable folder; use a different folder from the completed project. It contains a minimal SignalSprint game, one empty StartScene, the required modules, a font and three WAV files, but none of the gameplay components you will create below.",
+              "download": {
+                "path": "~/tutorial-assets/signal-sprint/SignalSprintStarter.zip",
+                "label": "Download the starter project"
+              }
+            },
+            {
+              "title": "Open and run the starter",
+              "instruction": "In TypeDitor choose Open project file..., select the extracted SignalSprint.typeo and wait for the modules and build to finish. Choose Build > Run Project. You should see an empty dark window; close it to return to the editor. If a module build fails, check the Output panel and your internet connection.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/starter-editor.png",
+                "alt": "SignalSprint starter open in TypeDitor, with StartScene selected and the build succeeded status visible.",
+                "caption": "The starter project open in TypeDitor after a successful build."
+              }
+            },
+            {
+              "title": "Find the project files",
+              "instruction": "The editable C# files are inside the SignalSprint folder. TypeO/components stores editor component definitions and TypeO/code contains generated partial classes: never edit .typed.cs files. The content folder already contains signal-sheet.png, Lato-Regular.ttf, its OFL license, and collect.wav, hit.wav and win.wav. TypeOCore, TypeOBasic2d, TypeODesktop, TypeOTK and TypeOSound are listed in typeo.json; TypeDitor resolves them on opening."
+            }
+          ]
+        },
+        {
+          "slug": "logic",
+          "title": "Create the round logic",
+          "description": "Expose reusable graph events and implement the round rules.",
+          "steps": [
+            {
+              "title": "Create RoundLogic",
+              "instruction": "Choose Project > Create Component. Set Type to Logic, Name to RoundLogic and Namespace to SignalSprint.Gameplay; use the Logic base type and click Create. Open RoundLogic from Component Browser.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/create-round-logic.png",
+                "alt": "Create Component dialog configured to create RoundLogic in SignalSprint.Gameplay with Logic as its base type.",
+                "caption": "Create the round logic component."
+              }
+            },
+            {
+              "title": "Open the emitter menu",
+              "instruction": "Choose View > Panels > Graph. In the RoundLogic graph, right-click the RoundLogic node and choose Add event emitter....",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/round-logic-emitter-menu.png",
+                "alt": "RoundLogic Graph with the node context menu open and Add event emitter visible.",
+                "caption": "Add an event emitter from the RoundLogic node."
+              }
+            },
+            {
+              "title": "Add the first emitter",
+              "instruction": "Enter Collected as the emitter name. Search for TypeOEvent, select TypeOEngine.Typedeaf.Core.Engine.Events.TypeOEvent as the payload type, and click Add.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/collected-emitter.png",
+                "alt": "Add Event Emitter dialog configured with the name Collected and TypeOEvent selected.",
+                "caption": "Create the Collected event emitter."
+              }
+            },
+            {
+              "title": "Add the other emitters",
+              "instruction": "Repeat Add event emitter... twice on the same node, using the names Damaged and Completed and the same TypeOEvent payload. Save the project. These Graph-owned event properties are generated for the component and are available even before the game is built; do not also declare them by hand.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/round-logic-emitters.png",
+                "alt": "RoundLogic graph node showing Collected, Completed, and Damaged event outputs.",
+                "caption": "The three round event emitters on the Graph node."
+              }
+            },
+            {
+              "title": "Write the rules",
+              "instruction": "Right-click RoundLogic in Component Browser and choose Open Code in... > External Editor. Replace the entire editable SignalSprint/Gameplay/RoundLogic.cs file with the code below and save. Reset starts a 45-second, three-life round. Collect and Damage emit the graph events; Finish emits Completed only once.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/round-logic-code.png",
+                "alt": "RoundLogic.cs open in a code editor, showing its round state and collection logic.",
+                "caption": "Edit RoundLogic.cs in the Gameplay folder."
+              },
+              "code": "using TypeOEngine.Typedeaf.Core;\nusing TypeOEngine.Typedeaf.Core.Engine.Events;\n\nnamespace SignalSprint.Gameplay\n{\n    partial class RoundLogic : Logic\n    {\n        public const int TargetScore = 8;\n        public int Score { get; private set; }\n        public int Lives { get; private set; }\n        public double Remaining { get; private set; }\n        public bool Finished { get; private set; }\n        public bool Won => Finished && Score >= TargetScore;\n\n        protected virtual void InternalInitialize() { }\n        protected override void Cleanup() { }\n\n        public void Reset()\n        {\n            Score = 0;\n            Lives = 3;\n            Remaining = 45;\n            Finished = false;\n        }\n\n        public void Collect()\n        {\n            if (Finished) return;\n            Score++;\n            Collected.Emit(new TypeOEvent());\n            if (Score >= TargetScore) Finish();\n        }\n\n        public void Damage()\n        {\n            if (Finished) return;\n            Lives--;\n            Damaged.Emit(new TypeOEvent());\n            if (Lives <= 0) Finish();\n        }\n\n        public override void Update(double dt)\n        {\n            if (Finished) return;\n            Remaining = Math.Max(0, Remaining - dt);\n            if (Remaining == 0) Finish();\n        }\n\n        private void Finish()\n        {\n            Finished = true;\n            Completed.Emit(new TypeOEvent());\n        }\n    }\n}"
+            }
+          ]
+        },
+        {
+          "slug": "animation",
+          "title": "Make a pulsing signal",
+          "description": "Animate a texture sprite sheet with three layers for different gameplay situations.",
+          "steps": [
+            {
+              "title": "Create PulseSignal",
+              "instruction": "Choose Project > Create Component. Set Type to Entity, Name to PulseSignal and Namespace to SignalSprint.Gameplay. Choose AnimationEntity as its base type and create the component. Open it in Component Browser.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/create-pulse-signal.png",
+                "alt": "Create Component dialog configured to create PulseSignal as an AnimationEntity.",
+                "caption": "Create the animated signal entity."
+              }
+            },
+            {
+              "title": "Inspect the sprite sheet",
+              "instruction": "The starter includes content/signal-sheet.png, a 256 by 192 pixel image with four columns and three rows of 64 by 64 pixel tiles. Tiles are numbered from zero, left to right then top to bottom: 0-3 are yellow idle frames, 4-7 are cyan nearby frames, and 8-11 are pink collected frames.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/signal-sheet.png",
+                "alt": "Signal sprite sheet with four frames each for idle, nearby, and collected animations",
+                "caption": "Four 64-pixel frames per row; the rows correspond to the three animation layers."
+              }
+            },
+            {
+              "title": "Add the sprite",
+              "instruction": "In Component Explorer select the PulseSignal root, choose Add Child Node, and add a DrawableTexture. Rename it Sprite. In Properties select signal-sheet.png for Texture, set Origin to 0.5, 0.5, and set TileWidth and TileHeight in Tiling to 64. Leave Size at its default so the drawable uses the size of one tile.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/pulse-signal-sprite.png",
+                "alt": "PulseSignal's Sprite selected in TypeDitor with signal-sheet.png, centered origin and 64-pixel tile dimensions.",
+                "caption": "Configure the texture and tile dimensions on the Sprite child."
+              }
+            },
+            {
+              "title": "Generate the idle layer",
+              "instruction": "Open View > Panels > Timeline while PulseSignal or Sprite is selected. Set FPS to 12, End to 11, and enable Loop. Use + beside Layers to add a layer and name it Idle. Select Idle, use + beside Layer children, and add Sprite. Set Frame to 0. Right-click Sprite under Layer children and choose Generate tile animation.... Enter tile width 64, tile height 64, starting tile 0, number of frames 4, and tile FPS 4; preview and choose Confirm. This creates stepped poses at timeline frames 0, 3, 6 and 9.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/idle-tile-animation.png",
+                "alt": "Generate tile animation dialog for the Idle layer, with 64 by 64 tiles, starting tile 0, four frames and tile FPS 4.",
+                "caption": "Generate the four Idle frames from the first row of the sprite sheet."
+              }
+            },
+            {
+              "title": "Generate the other layers",
+              "instruction": "Add layers named Nearby and Collected. Select each layer in turn, add the same Sprite under Layer children, and set Frame back to 0. Run Generate tile animation... for Nearby with starting tile 4 and for Collected with starting tile 8; use width 64, height 64, four frames and tile FPS 4 for both. Do not interpolate sprite frames. Select each layer and choose Set active to preview it; finally set Idle active and save. This enables Idle and disables the other layers without deleting their poses.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/animation-layers.png",
+                "alt": "Timeline showing Idle, Nearby and Collected layers, each with four keyframes, and Idle active.",
+                "caption": "The finished layers share the Sprite and have four poses each."
+              }
+            },
+            {
+              "title": "Switch layers from code",
+              "instruction": "Replace the entire editable SignalSprint/Gameplay/PulseSignal.cs with the code below. SetAnimation starts a looping playback using exactly the named layer, even if it is disabled in the saved clip. It only restarts when the layer changes. The PlayScene code added later chooses Idle, Nearby or Collected as the game runs.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/pulse-signal-code.png",
+                "alt": "PulseSignal.cs open in a code editor, showing the SetAnimation method.",
+                "caption": "SetAnimation selects the named animation layer."
+              },
+              "code": "using TypeOEngine.Typedeaf.TypeOBasic2d.Entities;\nusing TypeOEngine.Typedeaf.TypeOBasic2d.Engine.Events;\n\nnamespace SignalSprint.Gameplay\n{\n    partial class PulseSignal : AnimationEntity\n    {\n        private string ActiveLayer = \"\";\n\n        protected virtual void InternalInitialize() { }\n\n        public void SetAnimation(string layer)\n        {\n            if (ActiveLayer == layer) return;\n            PlayAnimation(new PlayAnimationEvent { Layers = new List<string> { layer }, Loop = true });\n            ActiveLayer = layer;\n        }\n    }\n}"
+            }
+          ]
+        },
+        {
+          "slug": "screens-and-graph",
+          "title": "Create the scenes and sound graph",
+          "description": "Create two scenes and connect the round events to sound components.",
+          "steps": [
+            {
+              "title": "Create PlayScene and ResultsScene",
+              "instruction": "Use Project > Create Component twice. For each component set Type to Scene and Namespace to SignalSprint.Scenes; name them PlayScene and ResultsScene. Leave StartScene from the starter in place. The game will create the two new scenes once and switch among all three.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/create-play-scene.png",
+                "alt": "Create Component dialog configured to create PlayScene in the SignalSprint.Scenes namespace.",
+                "caption": "Create PlayScene, then repeat for ResultsScene."
+              }
+            },
+            {
+              "title": "Add Round to PlayScene",
+              "instruction": "Open PlayScene in Component Browser. In Component Explorer select its root, choose Add Child Node, and select the RoundLogic component you created. Rename the child Round. Right-click it and choose Make Public: the globe icon indicates that the scene code can use the generated Round property.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/play-scene-round.png",
+                "alt": "PlayScene component tree with its public Round logic child selected.",
+                "caption": "The globe icon marks Round as public."
+              }
+            },
+            {
+              "title": "Add the collection sound",
+              "instruction": "With the PlayScene root selected, use Add Child Node to add a Sound. Name it Collect sound. Select that child and set its Content property to collect.wav using the content selector. Leave its playback options at their defaults.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/collect-sound.png",
+                "alt": "Collect sound selected under PlayScene with collect.wav set as its content.",
+                "caption": "Select collect.wav for the Collect sound component."
+              }
+            },
+            {
+              "title": "Add the damage sound",
+              "instruction": "Add another Sound child under the PlayScene root, name it Hit sound, and set its Content to hit.wav. Both sound files are already in the starter's content folder.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/sound-graph.png",
+                "alt": "Hit sound selected under PlayScene with hit.wav set as its content.",
+                "caption": "Set Hit sound's content to hit.wav."
+              }
+            },
+            {
+              "title": "Connect collection",
+              "instruction": "Open View > Panels > Graph and focus PlayScene. Find the Round and Collect sound nodes. Drag from Round's Collected output to the Collect sound node's Play input. The output and input should remain joined by a wire.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/sound-graph.png",
+                "alt": "Round's Collected output connected to Collect sound's Play input.",
+                "caption": "The finished graph connects Collected to Collect sound."
+              }
+            },
+            {
+              "title": "Connect damage",
+              "instruction": "Drag Round.Damaged to Hit sound.Play. Save the project. These connections are stored on PlayScene; RoundLogic remains reusable and does not refer directly to either sound. The third sound, win.wav, will be played conditionally from scene code.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/sound-graph.png",
+                "alt": "PlayScene graph connecting Round's Collected and Damaged events to the Play inputs of the two sound components.",
+                "caption": "Connect the two round events to their corresponding sound components."
+              }
+            }
+          ]
+        },
+        {
+          "slug": "game-code",
+          "title": "Write the screens and gameplay",
+          "description": "Replace the editable partial classes with the code for the complete game.",
+          "steps": [
+            {
+              "title": "Initialize the scenes",
+              "instruction": "Open SignalSprint/SignalSprintGame.cs and replace the entire file with this code. InternalInitialize creates PlayScene and ResultsScene before the generated bootstrap creates and switches to StartScene. The same scenes are reused on retries.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/game-code.png",
+                "alt": "SignalSprintGame.cs open in a code editor, showing initialization of the play and results scenes.",
+                "caption": "Create the two additional scenes during game initialization."
+              },
+              "code": "using SignalSprint.Scenes;\nusing TypeOEngine.Typedeaf.Core;\n\nnamespace SignalSprint\n{\n    partial class SignalSprintGame : Game\n    {\n        protected void InternalInitialize()\n        {\n            Scenes.CreateScene<PlayScene>();\n            Scenes.CreateScene<ResultsScene>();\n        }\n\n        protected void InternalCleanup() { }\n    }\n}"
+            },
+            {
+              "title": "Write the start screen",
+              "instruction": "Open SignalSprint/Scenes/StartScene.cs and replace the entire file with this code. It loads the included font, draws the title and instructions, and switches to PlayScene on an Enter key press.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/start-scene-code.png",
+                "alt": "StartScene.cs open in a code editor, showing the title-screen initialization.",
+                "caption": "Create the title and instructions in StartScene."
+              },
+              "code": "using TypeOEngine.Typedeaf.Core;\nusing TypeOEngine.Typedeaf.Core.Attributes;\nusing TypeOEngine.Typedeaf.Core.Common;\nusing TypeOEngine.Typedeaf.Core.Engine.Contents;\nusing TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces;\nusing TypeOEngine.Typedeaf.Desktop.Engine.Hardwares;\nusing TypeOEngine.Typedeaf.Desktop.Engine.Services;\nusing TypeOEngine.Typedeaf.TypeOBasic2d.Entities.Drawables;\n\nnamespace SignalSprint.Scenes\n{\n    partial class StartScene : Scene\n    {\n        [TypeOInject] public KeyboardInputService Keyboard { get; set; }\n\n        protected virtual void InternalInitialize()\n        {\n            ClearColor = new Color(255, 10, 18, 35);\n            var font = ContentLoader.LoadContent<Font>(\"Lato-Regular.ttf\")\n                ?? throw new InvalidOperationException(\"Could not load Lato-Regular.ttf.\");\n            font.FontSize = 26;\n            var title = Drawables.Create<DrawableFont>();\n            title.Font = font;\n            title.Position = new Vec2(260, 200);\n            title.Text = \"SIGNAL SPRINT\";\n            var instructions = Drawables.Create<DrawableFont>();\n            instructions.Font = font;\n            instructions.Position = new Vec2(160, 280);\n            instructions.Text = \"Move with WASD or the arrow keys.\\nCollect 8 signals before time runs out.\\nAvoid the red drones. You have 3 lives.\\n\\nPress Enter to start.\";\n        }\n\n        protected virtual void InternalUpdate(double dt)\n        {\n            if (Keyboard.IsPressed(KeyboardKey.Enter)) Scenes.SetScene<PlayScene>();\n        }\n\n        protected virtual void InternalDraw(ICanvas canvas) { }\n        protected override void Cleanup() { }\n        public override void OnEnter(Scene from) { }\n        public override void OnExit(Scene to) { }\n    }\n}"
+            },
+            {
+              "title": "Write the results screen",
+              "instruction": "Open SignalSprint/Scenes/ResultsScene.cs and replace the entire file with this code. OnEnter displays the result copied from PlayScene. R retries and Escape returns to the start screen.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/results-scene-code.png",
+                "alt": "ResultsScene.cs open in a code editor, showing its result message and navigation.",
+                "caption": "Display the round result and handle retry or menu input."
+              },
+              "code": "using TypeOEngine.Typedeaf.Core;\nusing TypeOEngine.Typedeaf.Core.Attributes;\nusing TypeOEngine.Typedeaf.Core.Common;\nusing TypeOEngine.Typedeaf.Core.Engine.Contents;\nusing TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces;\nusing TypeOEngine.Typedeaf.Desktop.Engine.Hardwares;\nusing TypeOEngine.Typedeaf.Desktop.Engine.Services;\nusing TypeOEngine.Typedeaf.TypeOBasic2d.Entities.Drawables;\n\nnamespace SignalSprint.Scenes\n{\n    partial class ResultsScene : Scene\n    {\n        [TypeOInject] public KeyboardInputService Keyboard { get; set; }\n        private DrawableFont Message;\n        public bool Won { get; set; }\n        public int Score { get; set; }\n\n        protected virtual void InternalInitialize()\n        {\n            ClearColor = new Color(255, 10, 18, 35);\n            var font = ContentLoader.LoadContent<Font>(\"Lato-Regular.ttf\")\n                ?? throw new InvalidOperationException(\"Could not load Lato-Regular.ttf.\");\n            font.FontSize = 26;\n            Message = Drawables.Create<DrawableFont>();\n            Message.Font = font;\n            Message.Position = new Vec2(200, 260);\n        }\n\n        public override void OnEnter(Scene from)\n        {\n            Message.Text = $\"{(Won ? \"SIGNAL RESTORED!\" : \"SIGNAL LOST\")}\\nSignals collected: {Score}\\n\\nPress R to retry or Escape for the menu.\";\n        }\n\n        protected virtual void InternalUpdate(double dt)\n        {\n            if (Keyboard.IsPressed(KeyboardKey.R)) Scenes.SetScene<PlayScene>();\n            else if (Keyboard.IsPressed(KeyboardKey.Escape)) Scenes.SetScene<StartScene>();\n        }\n\n        protected virtual void InternalDraw(ICanvas canvas) { }\n        protected override void Cleanup() { }\n        public override void OnExit(Scene to) { }\n    }\n}"
+            },
+            {
+              "title": "Write the play screen",
+              "instruction": "Open SignalSprint/Scenes/PlayScene.cs in your code editor and replace the entire file with the code below. OnEnter resets the round and positions. InternalUpdate moves the player and drones, checks collection and damage, updates the HUD, and switches to ResultsScene when the round finishes. PulseSignal plays Nearby within 150 units of the player and Collected for 0.75 seconds after collection; otherwise it plays Idle. The code plays win.wav only for a win; the other two sounds are triggered by the Graph.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/play-scene-code.png",
+                "alt": "PlayScene.cs open in a code editor, with its scene initialization and win sound code visible.",
+                "caption": "Replace the editable PlayScene.cs file, not its generated .typed.cs file."
+              },
+              "code": "using SignalSprint.Gameplay;\nusing TypeOEngine.Typedeaf.Core;\nusing TypeOEngine.Typedeaf.Core.Attributes;\nusing TypeOEngine.Typedeaf.Core.Common;\nusing TypeOEngine.Typedeaf.Core.Engine;\nusing TypeOEngine.Typedeaf.Core.Engine.Contents;\nusing TypeOEngine.Typedeaf.Core.Engine.Graphics.Interfaces;\nusing TypeOEngine.Typedeaf.Desktop.Engine.Hardwares;\nusing TypeOEngine.Typedeaf.Desktop.Engine.Services;\nusing TypeOEngine.Typedeaf.Sound;\nusing TypeOEngine.Typedeaf.TypeOBasic2d.Entities.Drawables;\nusing TypeOBasic2d.Typedeaf.Basic2d.Entities.Drawables.Primitives;\nusing SoundContent = TypeOEngine.Typedeaf.Sound.Contents.Sound;\n\nnamespace SignalSprint.Scenes\n{\n    partial class PlayScene : Scene\n    {\n        [TypeOInject] public KeyboardInputService Keyboard { get; set; }\n        [TypeOInject] private Context RuntimeContext { get; set; }\n        private readonly Random Random = new Random();\n        private readonly List<DrawableCircle> Drones = new List<DrawableCircle>();\n        private DrawableCircle Player;\n        private PulseSignal Signal;\n        private DrawableFont Status;\n        private double Invulnerable;\n        private double SignalCollectedTime;\n\n        protected virtual void InternalInitialize()\n        {\n            ClearColor = new Color(255, 10, 18, 35);\n            var sounds = RuntimeContext.GetOrCreateInjection<SoundManager>(this);\n            var win = sounds.Create<Sound>();\n            win.Content = ContentLoader.LoadContent<SoundContent>(\"win.wav\")\n                ?? throw new InvalidOperationException(\"Could not load win.wav.\");\n            Round.Completed.Subscribe(_ => { if (Round.Won) win.Play(); });\n\n            Player = Drawables.Create<DrawableCircle>();\n            Player.Size = new Vec2(30, 30);\n            Player.Origin = new Vec2(0.5, 0.5);\n            Player.Color = new Color(255, 80, 220, 255);\n            for (var i = 0; i < 3; i++)\n            {\n                var drone = Drawables.Create<DrawableCircle>();\n                drone.Size = new Vec2(38, 38);\n                drone.Origin = new Vec2(0.5, 0.5);\n                drone.Color = new Color(255, 255, 90, 90);\n                Drones.Add(drone);\n            }\n\n            Signal = Entities.Create<PulseSignal>();\n\n            var font = ContentLoader.LoadContent<Font>(\"Lato-Regular.ttf\")\n                ?? throw new InvalidOperationException(\"Could not load Lato-Regular.ttf.\");\n            font.FontSize = 24;\n            Status = Drawables.Create<DrawableFont>();\n            Status.Font = font;\n            Status.Position = new Vec2(20, 40);\n        }\n\n        public override void OnEnter(Scene from)\n        {\n            Round.Reset();\n            Invulnerable = 0;\n            SignalCollectedTime = 0;\n            Player.Position = new Vec2(512, 384);\n            Drones[0].Position = new Vec2(80, 110);\n            Drones[1].Position = new Vec2(944, 110);\n            Drones[2].Position = new Vec2(80, 688);\n            PlaceSignal();\n            Signal.SetAnimation(\"Idle\");\n            UpdateStatus();\n        }\n\n        protected virtual void InternalUpdate(double dt)\n        {\n            if (Keyboard.IsPressed(KeyboardKey.Escape))\n            {\n                Scenes.SetScene<StartScene>();\n                return;\n            }\n\n            var x = (Keyboard.IsDown(KeyboardKey.D) || Keyboard.IsDown(KeyboardKey.Right) ? 1 : 0)\n                - (Keyboard.IsDown(KeyboardKey.A) || Keyboard.IsDown(KeyboardKey.Left) ? 1 : 0);\n            var y = (Keyboard.IsDown(KeyboardKey.S) || Keyboard.IsDown(KeyboardKey.Down) ? 1 : 0)\n                - (Keyboard.IsDown(KeyboardKey.W) || Keyboard.IsDown(KeyboardKey.Up) ? 1 : 0);\n            var direction = new Vec2(x, y);\n            if (direction.LengthSquared() > 0) direction /= Math.Sqrt(direction.LengthSquared());\n            var next = Player.Position + direction * (260 * dt);\n            Player.Position = new Vec2(Math.Clamp(next.X, 15, 1009), Math.Clamp(next.Y, 75, 753));\n\n            Invulnerable = Math.Max(0, Invulnerable - dt);\n            foreach (var drone in Drones)\n            {\n                var delta = Player.Position - drone.Position;\n                var distance = Math.Sqrt(delta.LengthSquared());\n                if (distance > 0.001) drone.Position += delta / distance * (85 * dt);\n                if (distance < 34 && Invulnerable <= 0)\n                {\n                    Round.Damage();\n                    Invulnerable = 1.5;\n                }\n            }\n            SignalCollectedTime = Math.Max(0, SignalCollectedTime - dt);\n            var signalDistance = (Player.Position - Signal.Position).LengthSquared();\n            if (signalDistance < 36 * 36)\n            {\n                Round.Collect();\n                PlaceSignal();\n                SignalCollectedTime = 0.75;\n            }\n            Signal.SetAnimation(SignalCollectedTime > 0 ? \"Collected\" : signalDistance < 150 * 150 ? \"Nearby\" : \"Idle\");\n            UpdateStatus();\n            if (Round.Finished)\n            {\n                var results = Scenes.GetScene<ResultsScene>();\n                results.Won = Round.Won;\n                results.Score = Round.Score;\n                Scenes.SetScene<ResultsScene>();\n            }\n        }\n\n        private void PlaceSignal() => Signal.Position = new Vec2(Random.Next(70, 954), Random.Next(110, 698));\n        private void UpdateStatus() =>\n            Status.Text = $\"Signals: {Round.Score}/{RoundLogic.TargetScore}   Lives: {Round.Lives}   Time: {(int)Math.Ceiling(Round.Remaining)}   Esc: menu\";\n        protected virtual void InternalDraw(ICanvas canvas) { }\n        protected override void Cleanup() { }\n        public override void OnExit(Scene to) { }\n    }\n}"
+            },
+            {
+              "title": "Save and build",
+              "instruction": "Save all four files and return to TypeDitor. Intermediate builds may fail while not all files have been replaced; after the last save, wait for the rebuild or choose Build > Build Project. Fix any errors in the Output panel before running. In particular, check that the Round child is public and the three emitters are spelled exactly as above.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/build-menu.png",
+                "alt": "TypeDitor Build menu showing Build Project and Run Project.",
+                "caption": "Use Build Project after saving the code, then Run Project."
+              }
+            }
+          ]
+        },
+        {
+          "slug": "run",
+          "title": "Play and extend",
+          "description": "Run the finished game and check the complete round lifecycle.",
+          "steps": [
+            {
+              "title": "Start a round",
+              "instruction": "Choose Build > Run Project. Press Enter at the title to begin.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/title-screen.png",
+                "alt": "Signal Sprint title screen showing the controls and objective.",
+                "caption": "Press Enter on the title screen to begin a round."
+              }
+            },
+            {
+              "title": "Play a round",
+              "instruction": "Move with WASD or the arrow keys. The signal is yellow while idle, cyan when you approach, and briefly pink after it is collected and moves to its next position. Avoid the red drones. The HUD shows the score, remaining lives and time; Escape returns to the menu.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/gameplay.png",
+                "alt": "A Signal Sprint round showing the player, signal, drones and HUD.",
+                "caption": "Collect signals while avoiding the red drones."
+              }
+            },
+            {
+              "title": "Check both results",
+              "instruction": "Collect eight signals to win, or run out of time or lives to lose. On the result screen use R to retry and Escape for the menu. Retry should restore three lives, the full timer, starting positions and a score of zero. Collection and damage trigger the Graph sounds; a win triggers the third sound.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/results-screen.png",
+                "alt": "Signal Sprint loss screen showing the score and retry and menu controls.",
+                "caption": "After a loss, retry or return to the menu."
+              }
+            },
+            {
+              "title": "Win a round",
+              "instruction": "Collect all eight signals before running out of time or lives. The results screen should show SIGNAL RESTORED! and a score of eight, accompanied by the win sound. Retry or return to the menu from here.",
+              "image": {
+                "path": "~/tutorial-assets/signal-sprint/win-screen.png",
+                "alt": "Signal Sprint win screen showing SIGNAL RESTORED and eight signals collected.",
+                "caption": "A completed round with all eight signals collected."
+              }
+            },
+            {
+              "title": "Explore",
+              "instruction": "Try changing TargetScore or the timer in RoundLogic, the movement speed or nearby distance in PlayScene, or the tile frames in the Timeline. To use your own artwork without changing the animation, keep the same filename, transparent 256 by 192 pixel canvas, 64 by 64 pixel tiles and row order. Update the title-screen instructions if you change the rules. The completed download includes all code, component definitions and assets for comparison."
+            }
+          ]
+        }
+      ],
+      "project": {
+        "path": "~/tutorial-assets/signal-sprint/SignalSprint.zip",
+        "instructions": "Download and extract the completed project to a separate folder. Open SignalSprint.typeo in TypeDitor, allow the modules to resolve and the project to build, then choose Build > Run Project. See README.txt for controls and asset licensing."
+      }
     }
   ]
 }
